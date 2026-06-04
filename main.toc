@@ -1,0 +1,163 @@
+\xpg@aux {}{french}
+\contentsline {chapter}{Dédicace}{i}{section*.1}%
+\contentsline {chapter}{Remerciements}{ii}{section*.3}%
+\contentsline {chapter}{Table des matières}{iii}{section*.5}%
+\contentsline {chapter}{Liste des figures}{viii}{section*.6}%
+\contentsline {chapter}{Liste des tableaux}{x}{section*.7}%
+\contentsline {chapter}{Liste des abréviations}{xii}{section*.8}%
+\contentsline {chapter}{Introduction générale}{1}{chapter*.11}%
+\contentsline {chapter}{\numberline {1}Étude préalable}{3}{chapter.1}%
+\contentsline {section}{Introduction}{3}{section*.12}%
+\contentsline {section}{\numberline {1}Présentation générale de l'organisme d'accueil}{3}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1}Présentation générale}{3}{subsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.2}Les services}{4}{subsection.1.1.2}%
+\contentsline {section}{\numberline {2}Présentation du projet}{4}{section.1.2}%
+\contentsline {section}{\numberline {3}Étude de l'existant}{5}{section.1.3}%
+\contentsline {subsection}{\numberline {3.1}Analyse de l'existant}{5}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {3.2}Critique de l'existant}{8}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {3.3}Solution proposée}{8}{subsection.1.3.3}%
+\contentsline {section}{\numberline {4}Étude de marché : positionnement unique de Jhezi}{9}{section.1.4}%
+\contentsline {section}{Conclusion}{10}{Item.3}%
+\contentsline {chapter}{\numberline {2}Analyse et spécification des besoins}{11}{chapter.2}%
+\contentsline {section}{Introduction}{11}{section*.14}%
+\contentsline {section}{\numberline {1}Spécification des besoins}{11}{section.2.1}%
+\contentsline {subsection}{\numberline {1.1}Définition des acteurs}{11}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {1.2}Besoins fonctionnels}{11}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {1.3}Besoins non fonctionnels}{12}{subsection.2.1.3}%
+\contentsline {section}{\numberline {2}Méthodologie et approche adoptées}{13}{section.2.2}%
+\contentsline {subsection}{\numberline {2.1}Méthodologie de conception}{13}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2}Choix de la méthodologie de développement}{13}{subsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}L'approche Agile}{14}{subsubsection.2.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}La méthode Scrum}{14}{subsubsection.2.2.2.2}%
+\contentsline {subsection}{\numberline {2.3}Les valeurs fondamentales de Scrum}{14}{subsection.2.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Le SPRINT}{14}{subsubsection.2.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}Planification d’un projet par Scrum}{15}{subsubsection.2.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.3}Équipes et rôles}{15}{subsubsection.2.2.3.3}%
+\contentsline {subsection}{\numberline {2.4}Backlog du produit}{16}{subsection.2.2.4}%
+\contentsline {section}{\numberline {3}Planification des sprints}{17}{section.2.3}%
+\contentsline {section}{Conclusion}{19}{table.2.2}%
+\contentsline {chapter}{\numberline {3}Architecture logicielle et Framework de développement}{20}{chapter.3}%
+\contentsline {section}{Introduction}{20}{section*.18}%
+\contentsline {section}{\numberline {1}Présentation des outils de développement}{20}{section.3.1}%
+\contentsline {subsection}{\numberline {1.1}Environnement matériel}{20}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {1.2}Environnement logiciel}{20}{subsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}Éditeur de code}{21}{subsubsection.3.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.2.2}Outils de conception}{21}{subsubsection.3.1.2.2}%
+\contentsline {subsubsection}{\numberline {1.2.3}Frameworks}{21}{subsubsection.3.1.2.3}%
+\contentsline {subsubsection}{\numberline {1.2.4}Base de données}{22}{subsubsection.3.1.2.4}%
+\contentsline {subsubsection}{\numberline {1.2.5}Outils et plateformes utilisés}{22}{subsubsection.3.1.2.5}%
+\contentsline {section}{\numberline {2}Vue architecturale du système}{22}{section.3.2}%
+\contentsline {subsection}{\numberline {2.1}Architecture physique du système}{22}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {2.2}Architecture logicielle du système}{23}{subsection.3.2.2}%
+\contentsline {paragraph}{Couche 1 : Présentation mobile}{23}{subsection.3.2.2}%
+\contentsline {paragraph}{Couche 2 : Routage et navigation}{24}{subsection.3.2.2}%
+\contentsline {paragraph}{Couche 3 : Services frontend}{24}{subsection.3.2.2}%
+\contentsline {paragraph}{Couche 4 : Protocoles de communication}{24}{subsection.3.2.2}%
+\contentsline {paragraph}{Couche 5 : Backend et logique métier}{24}{subsection.3.2.2}%
+\contentsline {paragraph}{Couche 6 : Persistance des données}{24}{subsection.3.2.2}%
+\contentsline {paragraph}{Couche 7 : Services externes}{24}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {2.3}Principes architecturaux}{25}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {2.4}Diagramme de déploiement}{26}{subsection.3.2.4}%
+\contentsline {section}{Conclusion}{27}{figure.caption.22}%
+\contentsline {chapter}{\numberline {4}Sprint 1 : Mise en place du système d’authentification et gestion des profils}{28}{chapter.4}%
+\contentsline {section}{Introduction}{28}{section*.23}%
+\contentsline {section}{\numberline {1}Backlog du Sprint 1 : Mise en place du système d’authentification et gestion des profils}{28}{section.4.1}%
+\contentsline {section}{\numberline {2}Analyse et spécifications des besoins}{30}{section.4.2}%
+\contentsline {subsection}{\numberline {2.1}Diagramme du cas d'utilisation du sprint 1}{30}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {2.2}Descriptions textuelles des cas d'utilisation - Sprint 1}{31}{subsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Cas d'utilisation 1 : S'authentifier (future mariée)}{31}{subsubsection.4.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Cas d'utilisation 2 : Inscription (prestataire)}{32}{subsubsection.4.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Cas d'utilisation 3 : Gérer profil prestataire}{33}{subsubsection.4.2.2.3}%
+\contentsline {section}{\numberline {3}Conception}{34}{section.4.3}%
+\contentsline {subsection}{\numberline {3.1}Diagramme de classes}{34}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {3.2}Diagramme de séquence}{36}{subsection.4.3.2}%
+\contentsline {section}{\numberline {4}Sécurité de l'application}{40}{section.4.4}%
+\contentsline {subsection}{\numberline {4.1}JWT (JSON Web Token)}{40}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.2}Injection SQL}{40}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.3}Autres mesures de sécurité}{40}{subsection.4.4.3}%
+\contentsline {section}{\numberline {5}Réalisation}{40}{section.4.5}%
+\contentsline {subsection}{\numberline {5.1}Parcours d'authentification de la future mariée}{40}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {5.2}Interface profil d'une future mariée}{41}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {5.3}Vérification numéro de téléphone et email}{42}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {5.4}Parcours d'authentification du prestataire}{43}{subsection.4.5.4}%
+\contentsline {subsection}{\numberline {5.5}Interfaces gestion profil d'un prestataire}{44}{subsection.4.5.5}%
+\contentsline {subsubsection}{\numberline {5.5.1}Interfaces gestion des services proposées}{45}{subsubsection.4.5.5.1}%
+\contentsline {section}{\numberline {6}Test et validation}{47}{section.4.6}%
+\contentsline {section}{Conclusion du sprint}{47}{section.4.6}%
+\contentsline {chapter}{\numberline {5}Sprint 2 : Gestion des prestataires, recherche, réservation et messagerie}{49}{chapter.5}%
+\contentsline {section}{Introduction}{49}{section*.37}%
+\contentsline {section}{\numberline {1}Backlog du Sprint 2 : Gestion des prestataires, recherche, réservation et messagerie}{49}{section.5.1}%
+\contentsline {section}{\numberline {2}Analyse et spécifications des besoins}{52}{section.5.2}%
+\contentsline {subsection}{\numberline {2.1}Diagramme du cas d'utilisation du sprint 2}{53}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {2.2}Descriptions textuelles des cas d'utilisation - Sprint 2}{54}{subsection.5.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Cas d'utilisation 1 : Rechercher un prestataire}{54}{subsubsection.5.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Cas d'utilisation 2 : Réserver un pack}{55}{subsubsection.5.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Cas d'utilisation 3 : Communiquer en temps réel (messagerie)}{56}{subsubsection.5.2.2.3}%
+\contentsline {section}{\numberline {3}Conception}{57}{section.5.3}%
+\contentsline {subsection}{\numberline {3.1}Diagramme de classes}{57}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {3.2}Diagramme de séquence}{59}{subsection.5.3.2}%
+\contentsline {section}{\numberline {4}Réalisation}{63}{section.5.4}%
+\contentsline {subsection}{\numberline {4.1}Interfaces liste des prestataires et recherche}{63}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {4.2}Interfaces détails d'un prestataire}{63}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {4.3}Interfaces réservation de pack côté mariée}{64}{subsection.5.4.3}%
+\contentsline {subsection}{\numberline {4.4}Interfaces gestion réservation}{65}{subsection.5.4.4}%
+\contentsline {subsection}{\numberline {4.5}Interfaces messagerie}{66}{subsection.5.4.5}%
+\contentsline {section}{\numberline {5}Test et validation}{67}{section.5.5}%
+\contentsline {section}{Conclusion}{67}{section.5.5}%
+\contentsline {chapter}{\numberline {6}Sprint 3 : Gestion communautaire, préparatifs et suivi budgétaire}{68}{chapter.6}%
+\contentsline {section}{Introduction}{68}{section*.50}%
+\contentsline {section}{\numberline {1}Backlog du Sprint 3 : Gestion communautaire, préparatifs et suivi budgétaire}{68}{section.6.1}%
+\contentsline {section}{\numberline {2}Analyse et spécifications des besoins}{69}{section.6.2}%
+\contentsline {subsection}{\numberline {2.1}Diagramme du cas d’utilisation du sprint 3}{70}{subsection.6.2.1}%
+\contentsline {subsection}{\numberline {2.2}Descriptions textuelles des cas d'utilisation - Sprint 3}{71}{subsection.6.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Cas d'utilisation 1 : Participer au forum}{71}{subsubsection.6.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Cas d'utilisation 2 : Gérer les achats et le budget}{72}{subsubsection.6.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Cas d'utilisation 3 : Suivre le budget par catégorie}{73}{subsubsection.6.2.2.3}%
+\contentsline {section}{\numberline {3}Conception}{74}{section.6.3}%
+\contentsline {subsection}{\numberline {3.1}Diagramme de classes}{74}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {3.2}Diagramme de séquence}{75}{subsection.6.3.2}%
+\contentsline {section}{\numberline {4}Réalisation}{78}{section.6.4}%
+\contentsline {subsection}{\numberline {4.1}Interfaces Forum}{78}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {4.2}Interfaces des préparatifs}{79}{subsection.6.4.2}%
+\contentsline {subsection}{\numberline {4.3}Interfaces de mes achats}{80}{subsection.6.4.3}%
+\contentsline {subsection}{\numberline {4.4}Interfaces gestion budget}{81}{subsection.6.4.4}%
+\contentsline {section}{\numberline {5}Test et validation}{82}{section.6.5}%
+\contentsline {section}{Conclusion}{82}{section.6.5}%
+\contentsline {chapter}{\numberline {7}Sprint 4 : E-commerce et recommandations de produits}{83}{chapter.7}%
+\contentsline {section}{Introduction}{83}{section*.63}%
+\contentsline {section}{\numberline {1}Backlog du Sprint 4 : E-commerce et recommandations de produits}{83}{section.7.1}%
+\contentsline {section}{\numberline {2}Analyse et spécifications des besoins}{84}{section.7.2}%
+\contentsline {subsection}{\numberline {2.1}Diagramme du cas d’utilisation du sprint 4}{84}{subsection.7.2.1}%
+\contentsline {subsection}{\numberline {2.2}Descriptions textuelles des cas d'utilisation - Sprint 4}{85}{subsection.7.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Cas d'utilisation 1 : Consulter les suggestions intelligentes}{85}{subsubsection.7.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Cas d'utilisation 2 : Gérer le panier}{86}{subsubsection.7.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Cas d'utilisation 3 : Passer commande}{87}{subsubsection.7.2.2.3}%
+\contentsline {section}{\numberline {3}Conception}{89}{section.7.3}%
+\contentsline {subsection}{\numberline {3.1}Diagramme de classes}{89}{subsection.7.3.1}%
+\contentsline {subsection}{\numberline {3.2}Diagramme de séquence}{90}{subsection.7.3.2}%
+\contentsline {section}{\numberline {4}Réalisation}{94}{section.7.4}%
+\contentsline {subsection}{\numberline {4.1}Interfaces boutique et détails d'un produit}{94}{subsection.7.4.1}%
+\contentsline {subsection}{\numberline {4.2}Interfaces de suggestion, panier et passage de commande}{94}{subsection.7.4.2}%
+\contentsline {section}{\numberline {5}Test et validation}{95}{section.7.5}%
+\contentsline {section}{Conclusion}{95}{section.7.5}%
+\contentsline {chapter}{\numberline {8}Sprint 5 : Fidélisation, notifications et déploiement de l’application}{97}{chapter.8}%
+\contentsline {section}{Introduction}{97}{section*.71}%
+\contentsline {section}{\numberline {1}Backlog du Sprint 5 : Fidélisation, notifications et déploiement de l'application}{97}{section.8.1}%
+\contentsline {section}{\numberline {2}Analyse et spécifications des besoins}{101}{section.8.2}%
+\contentsline {subsection}{\numberline {2.1}Diagramme du cas d’utilisation du sprint 5}{101}{subsection.8.2.1}%
+\contentsline {subsection}{\numberline {2.2}Descriptions textuelles des cas d'utilisation - Sprint 5}{102}{subsection.8.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Cas d'utilisation 1 : Programme de parrainage}{102}{subsubsection.8.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Cas d'utilisation 2 : Devenir VIP}{102}{subsubsection.8.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}Cas d'utilisation 3 : Notifications (push, email, SMS)}{103}{subsubsection.8.2.2.3}%
+\contentsline {section}{\numberline {3}Conception}{105}{section.8.3}%
+\contentsline {subsection}{\numberline {3.1}Diagramme de classes}{105}{subsection.8.3.1}%
+\contentsline {subsection}{\numberline {3.2}Diagramme de séquence}{106}{subsection.8.3.2}%
+\contentsline {section}{\numberline {4}Réalisation}{110}{section.8.4}%
+\contentsline {subsection}{\numberline {4.1}Interfaces Devenir VIP et notifications}{110}{subsection.8.4.1}%
+\contentsline {subsection}{\numberline {4.2}Interfaces Parrainage}{110}{subsection.8.4.2}%
+\contentsline {subsection}{\numberline {4.3}Interfaces déploiement}{112}{subsection.8.4.3}%
+\contentsline {section}{\numberline {5}Test et validation}{112}{section.8.5}%
+\contentsline {section}{Conclusion}{113}{section.8.5}%
+\contentsline {chapter}{Conclusion générale}{114}{chapter*.80}%
+\contentsline {chapter}{Webographie}{115}{chapter*.81}%
+\contentsline {chapter}{Annexes}{116}{chapter*.82}%

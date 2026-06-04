@@ -1,0 +1,229 @@
+% !TeX root = ../main.tex
+% Fichier : chapitre1.tex (ou etude-prealable.tex)
+% Chapitre 1 - Étude préalable
+
+% On utilise la commande \chapter normale → elle affiche automatiquement "Chapitre 1"
+\typeout{=== DEBUT DE FICHIER : CHAPTER = \thechapter ===}
+
+
+\chapter{Étude préalable}
+
+% ------------------------------
+% Contenu du chapitre
+% ------------------------------
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+L'objet de ce premier chapitre est de définir le cadre général dans lequel s'inscrit notre travail. Nous y présenterons tout d'abord l'organisme d'accueil, la société Business Factory, ainsi que ses domaines d'activité. Nous décrirons ensuite le projet de manière globale, en exposant ses objectifs et ses principales fonctionnalités. Une étude de l'existant sera alors menée, comportant trois axes principaux : l'analyse de la plateforme web actuelle, la critique de ses limitations, et la présentation de la solution mobile que nous proposons. Enfin, ce chapitre se conclura par une étude de marché mettant en lumière le positionnement de l'application JHEZI sur le marché tunisien.
+
+\section{Présentation générale de l'organisme d'accueil}
+\subsection{Présentation générale}
+
+La société \textbf{Business Factory} fondée en 2025, est spécialisée dans le marketing digital et le développement de solutions logicielles sur mesure. Elle accompagne les entreprises dans leur transformation numérique en proposant des stratégies de communication innovantes ainsi que des applications web et mobiles adaptées à leurs besoins, tout en garantissant performance, qualité et fiabilité.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.45\textwidth]{images/logo-business-factory.png}
+	\vspace{-0.4cm}
+	\caption{Logo de la société Business Factory}
+	\label{fig:businessfactory}
+\end{figure}
+
+\vspace{-0.3cm}
+
+\noindent Le tableau ci-dessous récapitule les informations essentielles de cet organisme d'accueil :
+
+\vspace{-0.2cm}
+\begin{longtable}{|p{0.25\linewidth}|p{0.7\linewidth}|}
+	\caption{Informations de l'organisme d'accueil} \\
+	\hline
+	\textbf{Informations} & \textbf{Détails} \\
+	\hline
+	\endfirsthead
+	
+	\multicolumn{2}{c}{\textbf{\footnotesize Suite du tableau des informations de l'organisme d'accueil}} \\
+	\hline
+	\textbf{Informations} & \textbf{Détails} \\
+	\hline
+	\endhead
+	
+	\hline
+	\multicolumn{2}{r}{\footnotesize \textit{Suite à la page suivante...}} \\
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	
+	\textbf{Nom de la société} & Société Business Factory \\
+	\hline
+	\textbf{Année de création} & 2025 \\
+	\hline
+	\textbf{Adresse} & Av Sadok Belhaj, Kalaat Andalous 2022 Ariana \\
+	\hline
+	\textbf{Téléphone} & +216 22 995 682 \\
+	\hline
+	\textbf{Email} & contact@businessfactory.tn \\
+	\hline
+	\textbf{Site web} & \url{https://businessfactory.tn/} \\
+	\hline
+	\textbf{Responsable stage} & M. DHIB Hassan \\
+	\hline
+	\textbf{Fonction} & Gérant de la société \\
+	\hline
+\end{longtable}
+\subsection{Les services}
+Business Factory propose une gamme complète de services destinés à accompagner les entreprises et les commerçants dans leur développement digital, en combinant expertise marketing et solutions technologiques innovantes.
+Pour répondre aux besoins variés de ses clients, ces services se déclinent principalement en deux domaines clés : 
+\begin{itemize}[label={\scriptsize$\blacksquare$}]
+\item \textbf{Marketing digital}
+\end{itemize}
+l’entreprise aide les commerçants à développer leur image de marque, à accroître leurs ventes et à améliorer leur visibilité grâce à la définition de stratégies digitales, la gestion de campagnes publicitaires, le référencement (SEO/SEA), l’animation des réseaux sociaux, la création de contenus et le sponsoring.
+\begin{itemize}[label={\scriptsize$\blacksquare$}]
+\item \textbf{Développement informatique}
+\end{itemize}
+Business Factory conçoit des solutions web et mobiles adaptées aux besoins des clients, notamment à travers des plateformes telles que Jhezi et Tijarati, contribuant ainsi à la digitalisation et à l’optimisation des activités commerciales.
+
+
+\section{Présentation du projet}
+Le présent projet intitulé « Conception et réalisation d'une application mobile pour la plateforme Jhezi.tn » a été effectué au sein de l'entreprise "Business Factory" durant environ seize semaines (du 26 janvier 2026 au 16 mai 2026).
+
+Il consiste à concevoir et développer une application mobile visant à offrir aux futures mariées une plateforme complète et intelligente leur permettant de gérer efficacement les préparatifs de leur mariage. L'application permet de créer et sécuriser un compte utilisateur, d'accéder à un large catalogue de prestataires et de services classés par catégories, de réserver des rendez-vous et de passer des commandes directement depuis l'application.
+
+Grâce à des fonctionnalités avancées, l'utilisatrice peut suivre ses achats, maîtriser son budget, ajouter des remarques personnalisées et bénéficier de suggestions intelligentes pour les préparatifs de maison qui lui manquent. L'application favorise également l'interaction communautaire à travers un forum d'échange et intègre un système de parrainage offrant des récompenses et des commissions. Enfin, elle propose des promotions personnalisées accompagnées de notifications en temps réel pour une expérience utilisateur optimisée.
+
+\section{Étude de l'existant}
+
+\subsection{Analyse de l'existant}
+
+L'étude de l'existant constitue une étape méthodologique essentielle dans tout projet de développement logiciel. Elle consiste à analyser de manière approfondie le système ou la solution actuellement en place, afin d'identifier ses points forts ainsi que ses limites. Cette analyse permet de mettre en évidence les insuffisances qui peuvent freiner son efficacité, son adoption par les utilisateurs et sa capacité à répondre pleinement à leurs besoins.
+
+Dans le cadre de ce projet, la solution existante étudiée est la plateforme web \textbf{jhezi.tn}, un site tunisien dédié à l'organisation des préparatifs de mariage. \textbf{Cependant, cette solution est exclusivement accessible via un navigateur web et ne dispose d'aucune application mobile dédiée}. Cette contrainte limite son accessibilité et sa praticité pour les utilisatrices qui se connectent majoritairement via leurs smartphones.
+
+La plateforme se présente comme un annuaire intelligent couplé à une communauté en ligne destinée principalement aux futures mariées. Elle offre un ensemble de fonctionnalités pertinantes, notamment :
+
+\begin{itemize}[label={\scriptsize$\blacksquare$}]
+	\item Un annuaire complet de prestataires classés par catégories (salles des fêtes, traiteurs, photographes, robes de mariage, etc.), incluant des fiches détaillées, des galeries photos, des informations tarifaires, des avis clients ainsi que des offres packagées.
+	\item Un forum communautaire permettant l'échange d'expériences, de conseils et de recommandations entre utilisatrices.
+	\item Un système de parrainage offrant la possibilité de cumuler des points et des commissions.
+	\item Un statut VIP donnant accès à des avantages exclusifs.
+	\item Un espace dédié à l'organisation des préparatifs intégrant la gestion des quantités recommandées, du budget, des remarques personnelles et du suivi des achats.
+	\item Une boutique en ligne permettant l'achat direct de produits liés au mariage.
+\end{itemize}
+
+Ces fonctionnalités constituent une base solide, adaptée au contexte socioculturel tunisien, caractérisé par la diversité et la complexité des rituels de mariage.
+Les figures suivantes présentent les principales interfaces de la plateforme web Jhezi.tn. Elles permettent d'illustrer les fonctionnalités existantes offertes aux utilisatrices, notamment la recherche de prestataires, la gestion des préparatifs et les achats en ligne, ainsi que la manière dont ces fonctionnalités sont organisées au sein de la plateforme.
+%------------------ Image 1 ------------------%
+
+La figure~\ref{fig:jhezitn_prestataires} présente l'interface Annuaire des prestataires avec filtres de recherche permet de consulter une liste de prestataires classés par catégorie, avec la possibilité d’appliquer des filtres, notamment par localisation, afin d’affiner les résultats. Toutefois, en mode mobile, la densité des informations peut nuire à la fluidité de la navigation.
+\begin{center}
+	\includegraphics[width=0.90\textwidth]{images/PrestatairesPage.png}
+	\captionof{figure}{Annuaire des prestataires avec filtres de recherche}
+	\label{fig:jhezitn_prestataires}
+\end{center}
+
+\vspace{0.6cm}
+
+La figure~\ref{fig:jhezitn_listepreparatifs} présente l’espace de gestion des préparatifs par catégories. Cette fonctionnalité permet aux futures mariées de consulter une liste de produits et d’articles organisés selon différentes catégories telles que (le salon, la cuisine, la salle de bain, la beauté et santé,etc). Pour chaque élément, l’utilisatrice peut renseigner des informations telles que la quantité, le prix, le lieu d’achat et des remarques personnelles. Elle peut également marquer un produit comme acheté afin de suivre l’avancement de ses préparatifs. Cette fonctionnalité facilite la gestion des achats consacré au mariage.
+%------------------ Image 2 ------------------%
+\begin{center}
+	\includegraphics[width=0.90\textwidth]{images/ListeJhez.jpg}
+	\captionof{figure}{liste des préparatifs selon catégorie}
+	\label{fig:jhezitn_listepreparatifs}
+\end{center}
+
+
+\vspace{0.6cm}
+
+La figure~\ref{fig:jhezitn_boutique} présente la boutique en ligne. Cet espace permet aux utilisatrices d’effectuer leurs achats directement en ligne. Bien que cette fonctionnalité soit pertinente, son ergonomie reste perfectible, notamment sur les appareils mobiles.
+%------------------ Image 3 ------------------%
+\begin{center}
+	\includegraphics[width=0.90\textwidth]{images/boutiqueJhezi.png}
+	\captionof{figure}{Boutique en ligne}
+	\label{fig:jhezitn_boutique}
+\end{center}
+
+
+\subsection{Critique de l'existant}
+
+La solution actuelle, représentée par la plateforme web \textbf{jhezi.tn}, présente plusieurs limites qui réduisent son efficacité et son adoption auprès des utilisatrices :
+
+\begin{itemize}[label={\scriptsize$\blacksquare$}]
+	\item \textbf{Absence d’une application mobile dédiée} : dans un contexte où l’accès à Internet se fait majoritairement via smartphone, cette absence constitue un frein majeur à l’utilisation régulière de la plateforme.
+	
+	\item \textbf{Version responsive insuffisante} : l’adaptation mobile actuelle ne permet pas d’offrir une expérience utilisateur fluide et optimale, et une navigation peu intuitive sur petit écran.
+	
+	\item \textbf{Impossibilité d’envoyer des notifications instantanées} : l’absence de notifications push limite considérablement l’engagement des utilisatrices, qui ne reçoivent pas d’alertes en temps réel sur leurs commandes ou interactions communautaires, des promotions.
+	
+	\item \textbf{Expérience utilisateur mobile limitée} : la navigation, l’interaction et l’accessibilité aux services sont moins fluides sur mobile, ce qui peut décourager les utilisatrices et les inciter à abandonner la plateforme.
+	
+	\item \textbf{Manque de fonctionnalités favorisant la fidélisation} : l’absence d’un système d’engagement proactif (rappels, suggestions personnalisées, interactions sociales instantanées) réduit la fidélisation des utilisatrices.
+	
+	\item \textbf{Faible engagement des utilisatrices} : les futures mariées, cible principale du projet, privilégient désormais les applications mobiles perçues comme plus rapides à ouvrir, plus accessibles et plus favorables à une interaction régulière et spontanée.
+\end{itemize}
+
+En résumé, malgré la richesse fonctionnelle de la plateforme, son fonctionnement exclusivement basé sur le web justifie la nécessité d’une évolution vers une solution mobile plus performante.
+
+\subsection{Solution proposée}
+
+À l’heure actuelle, l’utilisation du smartphone occupe une place centrale dans le quotidien des utilisateurs. En 2026, l’accès aux services numériques se fait de plus en plus via des applications mobiles, devenues le moyen le plus rapide, pratique et accessible pour consulter l’information et interagir avec les services en ligne. Dans ce contexte, le développement d’une application mobile dédiée constitue une réponse pertinente aux besoins des futures mariées, en leur permettant de gérer leurs préparatifs à tout moment et en tout lieu.
+
+Pour pallier ces lacunes, nous proposons le développement de l’application mobile \textbf{JHEZI}. Cette solution multiplateforme vise à offrir un accès rapide et continu aux services via une interface native, ergonomique et conçue pour le mobile.
+
+L’application mobile intégrera l’ensemble des fonctionnalités existantes sur la plateforme web, notamment :
+\begin{itemize}[label={\scriptsize$\blacksquare$}]
+	\item le programme de parrainage et le statut VIP,
+	\item le forum communautaire interactif,
+	\item la liste personnalisée des préparatifs de mariage,
+	\item la boutique en ligne proposant divers produits et services,
+	\item la centralisation des prestataires, réservations et suivi de devis.
+\end{itemize}
+
+En complément, l’application apportera des nouvelles fonctionnalités clés pour enrichir l’expérience utilisateur :
+\begin{itemize}[label={\scriptsize$\blacksquare$}]
+	\item \textbf{Gestion intelligente du budget} : suivi en temps réel des dépenses par catégorie (robe, traiteur, photos, etc.) avec alerte en cas de dépassement.
+	\item \textbf{Réservation de packs tout-en-un} : combinaison de services (salle + traiteur + animation) à tarif préférentiel.
+	\item \textbf{Messagerie en temps réel} : échange direct entre la mariée et les prestataires, avec partage d'images.
+	\item \textbf{Suggestions personnalisées de produits} : à partir de la liste des préparatifs encore non cochés, l’application propose automatiquement des articles correspondants disponibles dans la boutique \textit{Jhezi} (ex. : si “décoration de table” n’est pas encore acheté, nappes, etc.).
+	\item \textbf{Alertes et rappels personnalisés}: la future mariée recevra des suggestions et des rappels utiles.
+	
+\end{itemize}
+
+Grâce à ces ajouts, l’application mobile \textit{JHEZI} deviendra un compagnon de planification complet, intuitif et engageant, aussi bien pour les futures mariées que pour les prestataires partenaires.
+\section{Étude de marché : positionnement unique de Jhezi}
+
+\textbf{Objectif commercial :} Jhezi vise la vente de produits électroménagers et d'équipement de maison aux futures mariées. L'application s'appuie sur une stratégie de prospection directe pour réduire les coûts publicitaires (sponsoring, réseaux sociaux) grâce à la fidélisation intégrée. Elle complète la version web Jhezi.tn par un accès mobile rapide et permanent, et attire les utilisatrices via des alertes personnalisées, suggestions de produits, parrainage et statut VIP (prix réduits).
+
+\medskip
+
+\textbf{Pourquoi une étude de marché ?} Nous avons analysé les applications mobiles tunisiennes pour :
+\begin{enumerate}
+	\item positionner Jhezi face aux solutions existantes.
+	\item trouver l'inspiration pour concevoir une application ergonomique.
+	\item repérer les lacunes des concurrents à transformer en opportunités.
+\end{enumerate}
+
+\medskip
+
+\textbf{Application analysée :}
+\begin{itemize}[label={\scriptsize$\blacksquare$}]
+\item \textbf{Mariage TN} (Tunisie) : application dédiée à l'organisation de l'événementiel du mariage (prestataires, invitations, messagerie). Elle ne traite pas la préparation du foyer (électroménager, trousseau, équipement de la maison).
+\end{itemize}
+
+\medskip
+
+\textbf{Constat principal :} Aucune application tunisienne existante ne combine la préparation du foyer (électroménager, trousseau, équipement de la maison) et l'organisation des prestataires de mariage dans une même plateforme. Jhezi sera donc la première application tunisienne à centraliser ces deux volets, tout en intégrant des mécanismes de prospection directe (alertes personnalisées, suggestions, parrainage, statut VIP) pour réduire les coûts d'acquisition client.
+
+\medskip
+
+\textbf{Conclusion :} Ce positionnement unique constitue un avantage concurrentiel décisif sur le marché tunisien, répondant à la fois aux besoins pratiques des futures mariées (centralisation des préparatifs, gain de temps, économies) et aux objectifs commerciaux du commanditaire (vente de produits, fidélisation, réduction des coûts publicitaires).
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+Ce premier chapitre a permis de poser le cadre général du projet. Nous avons présenté l’organisme d’accueil, la société Business Factory, ainsi que ses principaux domaines d’activité. Ensuite, nous avons décrit le projet Jhezi et ses objectifs, en mettant en évidence les fonctionnalités principales de la plateforme.
+
+Une étude de l’existant a été réalisée afin d’analyser la solution web jhezi.tn et d’identifier ses points forts et ses limites, notamment en termes d’ergonomie mobile et d’accessibilité. Cette analyse a également permis de proposer une solution mobile plus adaptée aux besoins des utilisatrices.
+
+Enfin, une étude de marché a permis de situer le positionnement de l’application Jhezi sur le marché tunisien et de mettre en évidence son caractère innovant et différenciant.
+
+Dans le chapitre suivant, nous aborderons l’analyse et la spécification des besoins du projet. Cette étape permettra de détailler les exigences fonctionnelles et non fonctionnelles de l’application mobile, ainsi que de définir la méthodologie de travail utilisée et la planification des tâches.

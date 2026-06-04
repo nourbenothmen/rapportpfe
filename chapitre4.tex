@@ -1,0 +1,457 @@
+% !TeX root = ../main.tex
+% Fichier : chapitre4.tex
+% Chapitre 4 - Sprint 1 : Authentification et gestion des profils
+
+% Dans chapitre4.tex
+\typeout{=== DEBUT CHAPITRE 4 AVANT CHAPTER : leftmark = \leftmark ===}
+\chapter{Sprint 1 : Mise en place du système d’authentification et gestion des profils}
+\typeout{=== DEBUT CHAPITRE 4 APRES CHAPTER : leftmark = \leftmark ===}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Ce chapitre présente le premier sprint du projet, consacré à la mise en place des fonctionnalités d’authentification et de gestion des utilisateurs. Il décrit les différentes tâches réalisées, les choix techniques adoptés ainsi que les résultats obtenus, dans le but d’assurer la sécurité et la personnalisation de l’accès à l’application.
+
+\section{Backlog du Sprint 1 : Mise en place du système d’authentification et gestion des profils}
+
+Le backlog du Sprint 1 regroupe l'ensemble des fonctionnalités liées à l'authentification et à la gestion des comptes utilisateurs. Les user stories suivantes ont été identifiées et priorisées selon leur importance.
+
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{2.5cm}|c|}
+	\caption{Backlog du Sprint 1} \\
+	\hline
+	\textbf{ID} & \textbf{User story} & \textbf{Tâches} & \textbf{User} & \textbf{Durée (jours)} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{ID} & \textbf{User story} & \textbf{Tâches} & \textbf{User} & \textbf{Durée (jours)} \\
+	\hline
+	\endhead
+	US-01 & En tant que visiteur, je veux m'inscrire sur la plateforme & 
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Création du formulaire d'inscription
+		\item Enregistrement en base de données
+		\item Gestion des erreurs (email existant, etc.)
+	\end{itemize} & Nour Elhouda Ben Othmen & 2 \\
+	\hline
+	
+	US-02 & En tant future mariée ou prestataire, je veux me connecter à mon compte et se déconnecter& 
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Formulaire de connexion (email/mot de passe)
+		\item Génération de token JWT
+		\item Redirection selon le rôle
+		\item Invalidation du token
+		\item Redirection vers la page d'accueil
+	\end{itemize} & Nour Elhouda Ben Othmen & 3 \\
+	\hline
+	
+	US-03 & En tant que future mariée ou prestataire, je veux récupérer mon mot de passe oublié & 
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Formulaire de demande (email)
+		\item Envoi email/lien de réinitialisation
+		\item Formulaire de réinitialisation
+		\item Mise à jour mot de passe hashé
+	\end{itemize} & Nour Elhouda Ben Othmen & 2 \\
+	\hline
+	
+	US-04 & En tant que future mariée, je veux gérer mon profil personnel & 
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Modification des informations (nom, prénom, téléphone)
+		\item Modification de la date de mariage
+		\item Modification de l'adresse (rue, ville, code postal)
+		\item Validation des champs et sauvegarde
+	\end{itemize} & Nour Elhouda Ben Othmen & 3 \\
+	\hline
+	
+	US-05 & En tant que prestataire, je veux gérer mon profil professionnel & 
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Modification des informations (nom commercial, email, téléphone)
+		\item Gestion des adresses et coordonnées
+		\item Validation des champs
+	\end{itemize} & Nour Elhouda Ben Othmen & 2 \\
+	\hline
+	US-06 & En tant que prestataire, je veux gérer mes services et packs
+	& Gérer les services proposées & Nour Elhouda Ben Othmen & 1 \\ \cline{3-5}
+	& & gérer des packs & Nour Elhouda Ben Othmen & 2 \\ \cline{3-5}
+	& & Uploader des images de couverture & Nour Elhouda Ben Othmen & 1 \\ \cline{3-5}
+	& & Gérer la galerie photos & Nour Elhouda Ben Othmen & 1 \\
+	\hline
+	
+	US-07 & En tant que future mariée ou prestataire, je veux avoir un compte sécurisé & 
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Hashage des mots de passe (bcrypt)
+		\item Validation de la complexité des mots de passe
+		\item Protection contre les attaques (SQL Injection)
+	\end{itemize} & Nour Elhouda Ben Othmen & 1 \\
+	\hline
+	
+	\multicolumn{4}{|c|}{\textbf{Total Sprint 1}} & \textbf{18} \\
+	\hline
+	
+\end{longtable}
+
+
+\section{Analyse et spécifications des besoins}
+
+Conformément aux exigences définies pour le premier sprint, nous allons fournir les éléments suivants : les diagrammes des cas d'utilisation pour l'authentification et la gestion des profils d'utilisateurs, leurs descriptions textuelles, les écrans IHM correspondants, ainsi que les diagrammes de séquence, de classes et d'activité. Cela nous aidera à mieux comprendre les besoins fonctionnels présentés.
+
+\subsection{Diagramme du cas d'utilisation du sprint 1}
+
+Les diagrammes de cas d'utilisation sont des représentations UML qui permettent d'obtenir une vision d'ensemble du fonctionnement du système logiciel.
+
+\begin{figure}[H]
+	\centering
+	\makebox[\textwidth][c]{\includegraphics[height=0.5\textheight, keepaspectratio]{images/diagSprint1/DCU_sprint1corrigé.jpg}}
+	\caption{Diagramme de cas d'utilisation du premier sprint}
+	\label{fig:usecase-sprint1}
+\end{figure}
+\subsection{Descriptions textuelles des cas d'utilisation - Sprint 1}
+
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newenvironment{compactlist}{\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]}{\end{itemize}}
+
+\subsubsection{Cas d'utilisation 1 : S'authentifier (future mariée)}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{10cm}|}
+	\caption{Description textuelle du cas d'utilisation - Connexion (future mariée)} \\
+	\hline
+	\textbf{Acteurs} & Future mariée \\
+	\hline
+	\textbf{Pré-condition} & La future mariée possède déjà un compte actif (inscription déjà effectuée). \\
+	\hline
+	\textbf{Post-condition} & La future mariée est authentifiée et redirigée vers la page d'accueil. \\
+	\hline
+	\textbf{Scénario Nominal} &
+	\begin{compactenum}
+		\item La future mariée accède à la page de connexion.
+		\item Elle saisit son adresse email et son mot de passe.
+		\item Elle valide le formulaire.
+		\item Le système vérifie la correspondance email/mot de passe.
+		\item Le système charge son profil et ses préférences.
+		\item Le système redirige la future mariée vers la page d'accueil de l'application.
+	\end{compactenum} \\
+	\hline
+	\textbf{Scénario d'exception} &
+	\begin{compactlist}
+		\item Si l'email n'existe pas, le système affiche \textit{« Aucun compte associé à cet email »} et le scénario reprend à l'étape 1.
+		\item Si le mot de passe est incorrect, le système affiche \textit{« Mot de passe erroné »} et le scénario reprend à l'étape 1.
+	\end{compactlist} \\
+	\hline
+\end{longtable}
+
+
+\subsubsection{Cas d'utilisation 2 : Inscription (prestataire)}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{10cm}|}
+	\caption{Description textuelle du cas d'utilisation - Inscription (prestataire)} \\
+	\hline
+	\textbf{Acteurs} & Prestataire \\
+	\hline
+	\textbf{Pré-condition} & Le prestataire n'a pas encore de compte sur la plateforme. \\
+	\hline
+	\textbf{Post-condition} & Un nouveau compte prestataire est créé. \\
+	\hline
+	\textbf{Scénario Nominal} &
+	\begin{compactenum}
+		\item Le prestataire accède à la page d'inscription.
+		\item Il renseigne les informations : prénom, nom de la famille, email, numéro de téléphone, mot de passe.
+		\item Il valide le formulaire.
+		\item Le système vérifie que l'email n'est pas déjà utilisé.
+		\item Le système crée le compte avec dans la table user.
+		\item Le système affiche un message de confirmation.
+		\item Le prestataire est redirigé vers l'interface de choisir le domaine d'activité.
+	\end{compactenum} \\
+	\hline
+	\textbf{Scénario d'exception} &
+	\begin{compactlist}
+		\item Si l'email existe déjà, le système affiche \textit{« Un compte existe déjà avec cet email »} et le scénario reprend à l'étape 1.
+		\item Si le mot de passe est trop faible, le système affiche \textit{« Le mot de passe doit contenir 8 caractères, une majuscule et un chiffre »} et le scénario reprend à l'étape 3.
+		\item Si des champs obligatoires sont manquants, le système affiche un message d'erreur et surligne les champs concernés.
+		\item En cas d'erreur technique, le système affiche \textit{« Erreur lors de la création du compte, réessayez »}.
+	\end{compactlist} \\
+	\hline
+\end{longtable}
+
+
+\subsubsection{Cas d'utilisation 3 : Gérer profil prestataire}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{10cm}|}
+	\caption{Description textuelle du cas d'utilisation - Gérer profil prestataire} \\
+	\hline
+	\textbf{Acteurs} & Prestataire \\
+	\hline
+	\textbf{Pré-condition} & Le prestataire est connecté à la plateforme. \\
+	\hline
+	\textbf{Post-condition} & Les modifications apportées au profil sont enregistrées en base de données. \\
+	\hline
+	\textbf{Scénario Nominal} &
+	\begin{compactenum}
+		\item Le prestataire connecté accède au tableau de bord des prestataires.
+		\item Le système affiche les informations actuelles (nom commercial, email, téléphone, adresse, bio, packs, services).
+		\item Le prestataire modifie un ou plusieurs champs.
+		\item Il valide les modifications.
+		\item Le système vérifie la validité des données (email unique, téléphone valide).
+		\item Le système met à jour la base de données.
+		\item Un message de confirmation \textit{« Profil mis à jour »} s'affiche.
+	\end{compactenum} \\
+	\hline
+	\textbf{Scénario d'exception} &
+	\begin{compactlist}
+		\item Si le nouvel email est déjà utilisé par un autre compte, le système affiche \textit{« Cet email est déjà utilisé »} et le scénario reprend à l'étape 3.
+		\item Si le format du téléphone est invalide, le système affiche \textit{« Numéro invalide »} et le scénario reprend à l'étape 3.
+		\item Si un champ obligatoire est vide, le système affiche un message d'erreur et surligne le champ concerné.
+		\item En cas d'erreur technique (base de données), le système affiche \textit{« Erreur lors de la mise à jour, réessayez »}.
+	\end{compactlist} \\
+	\hline
+\end{longtable}
+
+\section{Conception}
+\subsection{Diagramme de classes}
+\vspace*{-1.2cm}
+\begin{landscape}
+	\begin{figure}[!h]
+		\centering
+		\includegraphics[
+		width=1.5\linewidth,
+		height=1.1\textheight,
+		keepaspectratio
+		]{images/diagSprint1/dc_sprint1.png}
+		\captionsetup{font=small, skip=2pt}
+		\caption{Diagramme de classes du premier sprint}
+		\label{fig:useclasse-globalsprint1}
+	\end{figure}
+\end{landscape}
+\subsection{Diagramme de séquence}
+Afin de mieux comprendre la communication entre l’utilisateur et le système, nous avons utilisé 
+les diagrammes de séquences qui sont présentés en ce qui suit. 
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1.1\textwidth]{images/diagSprint1/ds_connexion_FM.png}
+	\caption{Diagramme de séquence - authentification d'une future mariée}
+	\label{fig:sequence_connexion}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1.1\textwidth]{images/ds_verificationemail.png}
+	\caption{Diagramme de séquence - vérification de l'email (future mariée)}
+	\label{fig:sequence_verificationemail}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.99\textwidth]{images/diagSprint1/ds_validationtelephone.png}
+	\caption{Diagramme de séquence - vérification numéro de téléphone par sms (future mariée)}
+	\label{fig:sequence_verificationnumérotéléphone}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.80\textwidth]{images/diagSprint1/ds_gestionpack1.png}
+	\caption{Diagramme de séquence -Gestion pack (création et modification)}
+	\label{fig:sequence_gestionpack}
+\end{figure}
+\section{Sécurité de l'application}
+
+\subsection{JWT (JSON Web Token)}
+
+JWT (JSON Web Token) est un standard ouvert (RFC 7519) permettant la transmission sécurisée d'informations entre deux parties. Un JWT est composé de trois parties : l'en-tête (type et algorithme de signature), la charge utile (données utilisateur) et la signature (hachage cryptographique garantissant l'intégrité du token).
+
+Dans l'application JHEZI, JWT est utilisé pour gérer l'authentification. Lors de la connexion, le serveur génère un token signé et le transmet au client. Ce dernier l'inclut dans l'en-tête de chaque requête suivante. Les tokens ont une durée de vie limitée (1 heure) et peuvent être rafraîchis automatiquement via un refresh token stocké sécurisé.
+
+\subsection{Injection SQL}
+
+L'injection SQL est une technique d'attaque qui consiste à injecter du code SQL malveillant dans les paramètres d'entrée pour manipuler la base de données. Pour prévenir ces attaques, l'application JHEZI utilise l'ORM de Django qui paramètre et échappe automatiquement toutes les requêtes. Aucune requête SQL brute n'est exécutée, et toutes les entrées utilisateur sont validées avant traitement.
+
+\subsection{Autres mesures de sécurité}
+
+En complément, les mots de passe sont hachés (PBKDF2), les communications sont chiffrées via HTTPS, et les permissions sont vérifiées pour chaque requête selon le rôle de l'utilisateur.
+\section{Réalisation}
+\subsection{Parcours d'authentification de la future mariée}
+La figure~\ref{fig:inscription-future-mariee} illustre les trois interfaces du parcours d'authentification de la future mariée.
+L'interface d'inscription invite l'utilisatrice à renseigner ses informations personnelles : nom complet, numéro de téléphone, adresse e-mail, mot de passe et confirmation du mot de passe, puis à valider en cliquant sur le bouton \textit{Créer mon compte}.
+L'interface de connexion permet à l'utilisatrice déjà inscrite de saisir son adresse e-mail et son mot de passe, puis de cliquer sur le bouton \textit{Connexion} pour accéder à son espace. Enfin, l'interface de récupération de mot de passe invite l'utilisatrice à saisir son numéro de téléphone ; un code de réinitialisation lui est alors envoyé par SMS, et une fois ce code vérifié, elle peut définir un nouveau mot de passe.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/interface_register.jpg}
+		\caption{Interface inscription future mariée}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/interface_login.jpg}
+		\caption{Interface connexion future mariée}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/MotDePasseOublié.jpg}
+		\caption{Interface récupérer mot de passe}
+	\end{subfigure}
+	\caption{Interfaces de connexion, d'inscription et de récupération de mot de passe de la future mariée}
+	\label{fig:inscription-future-mariee}
+\end{figure}
+
+\subsection{Interface profil d'une future mariée}
+Après authentification, la future mariée accède à son profil pour consulter et modifier ses informations personnelles, sa date de mariage, son adresse et son mot de passe. Elle peut aussi suivre l’avancement de ses préparatifs, le total de ses commandes et ses favoris.
+
+La figure ~\ref{fig:profil-future-mariee} illustre l’interface du profil d’une future mariée :
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/Compte1.jpg}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/Compte2.jpg}
+	\end{subfigure}
+	\caption{Interfaces du profil d’une future mariée}
+	\label{fig:profil-future-mariee}
+\end{figure}
+\subsection{Vérification numéro de téléphone et email}
+La figure~\ref{fig:verificationemailetphone} illustre le mécanisme de vérification du numéro de téléphone et de l'adresse e-mail de la future mariée.Tant que l'une ou l'autre n'est pas vérifiée, une bannière d'avertissement s'affiche en permanence sur toutes les interfaces de l'application afin d'inviter l'utilisatriceà finaliser la vérification.
+Pour vérifier son adresse e-mail, il lui suffit de cliquer sur le lien envoyé automatiquement à son adresse email.
+Pour vérifier son numéro de téléphone, elle saisit le code de confirmation reçu par SMS ; une fois ce code validé, le numéro est marqué comme vérifié et la bannière disparaît.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/verificationBanner.jpg}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/verification_phone.jpg}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/verification_email.jpg}
+	\end{subfigure}
+	\caption{Interfaces vérification email et numéro de téléphone}
+	\label{fig:verificationemailetphone}
+\end{figure}
+\subsection{Parcours d'authentification du prestataire}
+La figure~\ref{fig:authentification-prestataire} présente les trois interfaces du parcours
+d'authentification du prestataire.
+Pour créer un compte, le prestataire remplit le formulaire d'inscription en renseignant
+son prénom, son nom, son adresse e-mail, son numéro de téléphone et son mot de passe,
+puis valide en cliquant sur le bouton \textit{Créer mon compte}.
+Un prestataire déjà inscrit peut se connecter en saisissant son adresse e-mail et son
+mot de passe, puis en cliquant sur le bouton \textit{Connexion}.
+En cas d'oubli du mot de passe, le prestataire saisit son numéro de téléphone ;
+un code de réinitialisation à six chiffres lui est alors envoyé par SMS, et une fois
+ce code saisi et validé, il peut définir un nouveau mot de passe.
+
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/inscription_prestataire.jpg}
+		\caption{Interface inscription d'un prestataire}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/ConnexionPrestataire.jpg}
+		\caption{Interface connexion d'un prestataire}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/MotDePasseOubliePrestataire.jpg}
+		\caption{Interface récupérer mot de passe d'un prestataire}
+	\end{subfigure}
+	\caption{Interfaces de connexion, d'inscription et de récupération de mot de passe du prestataire}
+	\label{fig:authentification-prestataire}
+\end{figure}
+
+\subsection{Interfaces gestion profil d'un prestataire}
+La figure~\ref{fig:profil-prestataire} présente les trois interfaces de gestion du profil du prestataire de services.
+La première interface permet au prestataire de définir ses images de couverture, qui constituent son identité visuelle sur l'application et s'affichent en tête de son profil publique.La deuxième interface est dédiée à la galerie photos, où le prestataire peut publier jusqu'à vingt images mettant en valeur ses prestations.
+La troisième interface regroupe les informations commerciales, organisées en deux rubriques : l'identité commerciale, comprenant le logo, le nom commercial (par exemple \textit{Salle des fêtes Hacienda}), l'adresse e-mail de contact et le numéro de téléphone ; et l'adresse professionnelle, comprenant l'adresse, le gouvernorat et le code postal.
+Une fois les informations renseignées, le prestataire valide en cliquant sur le bouton \textit{Enregistrer les modifications}.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/ImagesCouvertures.jpg}
+		\caption{Images couvertures}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/Galerie.jpg}
+		\caption{Galerie}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/Profil.jpg}
+		\caption{Informations commerciales}
+	\end{subfigure}
+	\caption{Interface de gestion du profil(images couvertures, galerie, informations commerciales)}
+	\label{fig:profil-prestataire}
+\end{figure}
+\subsubsection{Interfaces gestion des services proposées}
+La figure~\ref{fig:gestionservices} illustre les interfaces de gestion des services proposés par le prestataire. Le prestataire dispose de deux possibilités pour constituer son catalogue de services. Il peut d'abord sélectionner des services standard prédéfinis appartenant à la catégorie
+de son activité ; par exemple, un prestataire de type \textit{Salle des fêtes} peut sélectionner le service \textit{Traiteur} parmi les services proposés par défaut. Il peut également ajouter un service personnalisé en saisissant manuellement son intitulé.
+Dans les deux cas, le prestataire définit le tarif associé au service, en choisissant entre un prix fixe ou un prix variable, ce dernier étant défini par un prix minimum et un prix maximum.
+Une fois le catalogue constitué, le prestataire valide ses choix en cliquant sur le bouton \textit{Mettre à jour le catalogue}.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/GestionService.jpg}
+		\caption{Gestion services}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/GestionService2.jpg}
+		\caption{Galerie}
+	\end{subfigure}
+	\hfill
+	\caption{Interfaces gestion services}
+	\label{fig:gestionservices}
+\end{figure}
+La figure~\ref{fig:gestionpack} illustre les interfaces de gestion des packs du prestataire de services.Le prestataire peut créer un nouveau pack en renseignant les informations suivantes :
+le nom commercial du pack, une description détaillée, la tarification (prix fixe ou prix variable défini par un prix minimum et un prix maximum), les services inclus dans le pack, ainsi que le montant de l'acompte demandé à la réservation, exprimé en pourcentage (30\% par défaut). Un bouton toggle lui permet également de préciser si le pack peut faire l'objet d'une réservation sur plusieurs jours consécutifs.
+Une fois toutes les informations renseignées, le prestataire clique sur le bouton \textit{Publier le pack} ; il est alors redirigé automatiquement vers l'interface \textit{Mes forfaits}, où il peut consulter l'ensemble de ses packs publiés, modifier un pack existant ou le supprimer.
+\begin{figure}[H]
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/GestionService.jpg}
+		\caption{Consulter mes forfaits}
+	\end{subfigure}
+	\centering
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/AjouterPack.jpg}
+		\caption{Ajouter un pack}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint1/Suite_ajouterpack.jpg}
+		\caption{Suite ajouter un pack}
+	\end{subfigure}
+	\hfill
+	\caption{Interfaces gestion packs}
+	\label{fig:gestionpack}
+\end{figure}
+
+\section{Test et validation}
+Le premier sprint de notre projet a été validée pour garantir que les fonctions développées sont conformes aux exigences du cahier des charges. Notre objectif est d'assurer la qualité et la fiabilité de l'application en détectant les éventuels défauts et en apportant les corrections nécessaires. Pour assurer le succès de l’application et la satisfaction des clients. 
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion du sprint}
+
+Le sprint 1 a mis en place une base solide pour l'application JHEZI avec les fonctionnalités d'inscription, d'authentification et de réinitialisation du mot de passe. Le système repose sur une architecture sécurisée utilisant JWT et intègre des services externes pour la vérification par email et SMS. Ce sprint constitue le fondement indispensable pour les sprints suivants, grâce à la méthodologie Agile qui a permis une livraison itérative et une validation continue des user stories.
+
+Le Sprint 2 poursuit en développant les fonctionnalités essentielles d'interaction avec les prestataires : annuaire complet, système de recherche et de filtrage avancé, ainsi que les processus de réservation et de messagerie. Ces fonctionnalités constituent le cœur métier de la plateforme.

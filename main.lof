@@ -1,0 +1,67 @@
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces \xpg@aux {}{french}\ignorespaces Logo de la société Business Factory}}{3}{figure.caption.13}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces \xpg@aux {}{french}\ignorespaces Annuaire des prestataires avec filtres de recherche}}{6}{figure.1.2}%
+\contentsline {figure}{\numberline {1.3}{\ignorespaces \xpg@aux {}{french}\ignorespaces liste des préparatifs selon catégorie}}{7}{figure.1.3}%
+\contentsline {figure}{\numberline {1.4}{\ignorespaces \xpg@aux {}{french}\ignorespaces Boutique en ligne}}{7}{figure.1.4}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces \xpg@aux {}{french}\ignorespaces Logo UML}}{13}{figure.caption.15}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces \xpg@aux {}{french}\ignorespaces Cycle de vie de la méthode SCRUM}}{14}{figure.caption.16}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces \xpg@aux {}{french}\ignorespaces Équipes et rôles Scrum}}{15}{figure.caption.17}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces \xpg@aux {}{french}\ignorespaces Architecture physique du système déployée sur AWS}}{23}{figure.caption.20}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces \xpg@aux {}{french}\ignorespaces Architecture distribuée multi-couches de JHEZI}}{26}{figure.caption.21}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de déploiement de l'application jhezi}}{27}{figure.caption.22}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de cas d'utilisation du premier sprint}}{31}{figure.caption.24}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de classes du premier sprint}}{35}{figure.caption.25}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence - authentification d'une future mariée}}{36}{figure.caption.26}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence - vérification de l'email (future mariée)}}{37}{figure.caption.27}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence - vérification numéro de téléphone par sms (future mariée)}}{38}{figure.caption.28}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence -Gestion pack (création et modification)}}{39}{figure.caption.29}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces de connexion, d'inscription et de récupération de mot de passe de la future mariée}}{41}{figure.caption.30}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces du profil d’une future mariée}}{42}{figure.caption.31}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces vérification email et numéro de téléphone}}{43}{figure.caption.32}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces de connexion, d'inscription et de récupération de mot de passe du prestataire}}{44}{figure.caption.33}%
+\contentsline {figure}{\numberline {4.11}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interface de gestion du profil(images couvertures, galerie, informations commerciales)}}{45}{figure.caption.34}%
+\contentsline {figure}{\numberline {4.12}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces gestion services}}{46}{figure.caption.35}%
+\contentsline {figure}{\numberline {4.13}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces gestion packs}}{47}{figure.caption.36}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de cas d'utilisation du deuxième sprint}}{53}{figure.caption.38}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de classes du deuxième sprint}}{58}{figure.caption.41}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence - Rechercher un prestataire}}{60}{figure.caption.42}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence - Réservation de pack}}{61}{figure.caption.43}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence - Messagerie (Chat)}}{62}{figure.caption.44}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces liste des prestataires et recherche}}{63}{figure.caption.45}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces détails d'un prestataire}}{64}{figure.caption.46}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces réservation de pack}}{65}{figure.caption.47}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces gestion réservation}}{66}{figure.caption.48}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces messagerie}}{67}{figure.caption.49}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de cas d'utilisation global du sprint 3}}{70}{figure.caption.51}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de classes du troisième sprint}}{74}{figure.caption.55}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence - Poser une question et répondre}}{76}{figure.caption.56}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence - Consultation des questions ,leurs détails et liker une question}}{77}{figure.caption.57}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence - Marquage d’un produit comme acheté et mise à jour du budget}}{78}{figure.caption.58}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces forum}}{79}{figure.caption.59}%
+\contentsline {figure}{\numberline {6.7}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces des préparatifs}}{80}{figure.caption.60}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces de mes achats}}{81}{figure.caption.61}%
+\contentsline {figure}{\numberline {6.9}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces gestion budget}}{82}{figure.caption.62}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de cas d'utilisation du sprint 4}}{85}{figure.caption.64}%
+\contentsline {figure}{\numberline {7.2}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de classes du quatrième sprint}}{89}{figure.caption.65}%
+\contentsline {figure}{\numberline {7.3}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence - suggestions des produits}}{91}{figure.caption.66}%
+\contentsline {figure}{\numberline {7.4}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence - gérer panier}}{92}{figure.caption.67}%
+\contentsline {figure}{\numberline {7.5}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence - passer commande}}{93}{figure.caption.68}%
+\contentsline {figure}{\numberline {7.6}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces boutique et détails d'un produit}}{94}{figure.caption.69}%
+\contentsline {figure}{\numberline {7.7}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces de suggestion, panier et passage de commande}}{95}{figure.caption.70}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {8.1}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de cas d'utilisation du sprint 5}}{101}{figure.caption.72}%
+\contentsline {figure}{\numberline {8.2}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de classes du cinquième sprint}}{105}{figure.caption.73}%
+\contentsline {figure}{\numberline {8.3}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence - notifications}}{107}{figure.caption.74}%
+\contentsline {figure}{\numberline {8.4}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence - parrainage}}{108}{figure.caption.75}%
+\contentsline {figure}{\numberline {8.5}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de séquence - Devenir VIP}}{109}{figure.caption.76}%
+\contentsline {figure}{\numberline {8.6}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces devenir vip et notifications}}{110}{figure.caption.77}%
+\contentsline {figure}{\numberline {8.7}{\ignorespaces \xpg@aux {}{french}\ignorespaces Interfaces de parrainage}}{111}{figure.caption.78}%
+\contentsline {figure}{\numberline {8.8}{\ignorespaces \xpg@aux {}{french}\ignorespaces Suite interfaces de parrainage}}{112}{figure.caption.79}%
+\contentsline {figure}{\numberline {8.9}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de cas d'utilisation global du système}}{116}{figure.caption.83}%
+\contentsline {figure}{\numberline {8.10}{\ignorespaces \xpg@aux {}{french}\ignorespaces Diagramme de classes global de l'application JHEZI}}{118}{figure.caption.84}%

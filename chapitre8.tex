@@ -1,0 +1,330 @@
+% !TeX root = ../main.tex
+% Fichier : chapitre8.tex
+% Chapitre 8 - Sprint 5 : parrainage, VIP, et déploiement
+\typeout{=== DEBUT DE FICHIER : CHAPTER = \thechapter ===}
+
+\chapter{Sprint 5 : Fidélisation, notifications et déploiement de l’application}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Ce cinquième et dernier sprint est consacré aux fonctionnalités de fidélisation et de communication avancée de l'application. Il intègre le programme de parrainage permettant aux utilisatrices d'inviter leurs amies et de gagner des points ainsi que des commissions sur leurs achats, le statut VIP avec activation automatique selon deux méthodes d'éligibilité, et un système de notifications multi-canaux (push, email, SMS) pour informer en temps réel des événements importants. L'objectif est de renforcer l'engagement et la satisfaction des utilisatrices tout en offrant une expérience personnalisée et réactive.
+
+\section{Backlog du Sprint 5 : Fidélisation, notifications et déploiement de l'application}
+
+Le backlog du Sprint 5 regroupe l'ensemble des fonctionnalités liées au système de parrainage, au statut VIP ainsi qu'aux notifications multi-canaux (SMS, email et push). Les user stories suivantes ont été identifiées et priorisées selon leur importance.
+
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{2.5cm}|c|}
+	\caption{Backlog du Sprint 5} \\
+	\hline
+	\textbf{ID} & \textbf{User story} & \textbf{Tâches principales} & \textbf{User} & \textbf{Durée (jours)} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{ID} & \textbf{User story} & \textbf{Tâches principales} & \textbf{User} & \textbf{Durée (jours)} \\
+	\hline
+	\endhead
+	
+	US-22 & En tant que future mariée, je veux utiliser le programme de parrainage &
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Générer un lien de parrainage unique
+		\item Inviter des amies via le lien (partage via réseaux sociaux, SMS, email)
+		\item Suivre le nombre de parrainages réalisés
+		\item Gagner des points pour chaque parrainage
+		\item Consulter l'historique des gains (points et commissions)
+	\end{itemize} & Nour Elhouda Ben Othmen & 5 \\
+	\hline
+	
+	US-23 & En tant que future mariée, je veux bénéficier du statut VIP &
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Vérifier mon éligibilité au statut VIP (deux méthodes)
+		\item Méthode 1 : Profil complet + au moins une commande livrée
+		\item Méthode 2 : 3 parrainages réussis + 3 activités sur le forum
+		\item Le système active automatiquement le statut VIP une fois les conditions remplies
+		\item Bénéficier d'avantages exclusifs (prix VIP, offres spéciales)
+		\item Afficher un badge VIP sur le profil
+	\end{itemize} & Nour Elhouda Ben Othmen & 3 \\
+	\hline
+	
+	US-24 & En tant que future mariée ou prestataire, je veux recevoir des notifications push &
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Configurer mes préférences de notifications push
+		\item Recevoir des notifications pour les commandes (confirmation, expédition, livraison)
+		\item Recevoir des notifications pour les activités du forum (réponses, likes)
+		\item Recevoir des notifications pour le parrainage (invitation acceptée, points gagnés)
+		\item Recevoir des notifications pour le statut VIP (activation, rappel)
+		\item Recevoir des notifications pour un message reçu
+	\end{itemize} & Nour Elhouda Ben Othmen & 2 \\
+	\hline
+	
+	US-25 & En tant que future mariée ou prestataire, je veux recevoir des notifications email &
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Configurer mes préférences de notifications email
+		\item Recevoir des emails de confirmation de commande
+		\item Recevoir des emails pour la réinitialisation du mot de passe
+		\item Recevoir des emails pour les rappels de budget et préparatifs
+		\item Recevoir des offres promotionnelles
+	\end{itemize} & Nour Elhouda Ben Othmen & 2 \\
+	\hline
+	
+	US-26 & En tant que future mariée ou prestataire, je veux recevoir des notifications SMS &
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Configurer mes préférences de notifications SMS
+		\item Recevoir des SMS de vérification du numéro de téléphone
+		\item Recevoir des alertes importantes (code de réinitialisation, confirmation de commande)
+	\end{itemize} & Nour Elhouda Ben Othmen & 2 \\
+	\hline
+	
+	US-27 & En tant que visiteur, je veux installer l'application à partir du Play Store &
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Publier l'application sur Google Play Store
+		\item Publier l'application sur Apple App Store
+		\item Rédiger une description complète de l'application
+		\item Ajouter des captures d'écran et vidéo de présentation
+		\item Gérer les versions et mises à jour
+		\item Suivre les téléchargements et notes
+	\end{itemize} & Nour Elhouda Ben Othmen & 5 \\
+	\hline
+	
+	US-28 & En tant que développeuse, je veux corriger les bugs et erreurs détectés &
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Identifier et corriger les bugs signalés lors des tests
+		\item Corriger les erreurs d'affichage et de navigation
+		\item Corriger les erreurs liées aux appels API
+		\item Valider les corrections avant la livraison finale
+	\end{itemize} & Nour Elhouda Ben Othmen & 5 \\
+	\hline
+	
+	\multicolumn{4}{|c|}{\textbf{Total Sprint 5}} & \textbf{24} \\
+	\hline
+	
+\end{longtable}
+\section{Analyse et spécifications des besoins}
+Conformément aux exigences définies pour le premier sprint, nous allons fournir les éléments suivants : les diagrammes des cas d'utilisation pour l'authentification et la gestion des utilisateurs, leurs descriptions textuelles, les écrans IHM correspondants, ainsi que les diagrammes de séquence et de classes. Cela nous aidera à mieux comprendre les besoins fonctionnels présentés. 
+
+\subsection{Diagramme du cas d’utilisation du sprint 5}
+
+Les diagrammes de cas d'utilisation sont des représentations UML qui permettent d'obtenir une vision d'ensemble du fonctionnement du système logiciel.
+\begin{figure}[H]
+	\centering
+	\makebox[\textwidth][c]{\includegraphics[height=0.60\textheight, keepaspectratio]{images/diagSprint5/DCU_sprint5.jpg}}
+	\caption{Diagramme de cas d'utilisation du sprint 5}
+	\label{fig:usecase-sprint5}
+\end{figure}
+\subsection{Descriptions textuelles des cas d'utilisation - Sprint 5}
+
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\subsubsection{Cas d'utilisation 1 : Programme de parrainage}
+
+\begin{longtable}{|p{3.5cm}|p{10cm}|}
+	\caption{Description textuelle du cas d'utilisation - Programme de parrainage} \\
+	\hline
+	\textbf{Nom du cas} & Programme de parrainage \\
+	\hline
+	\textbf{Acteurs} & Future mariée \\
+	\hline
+	\textbf{Objectif} & Inviter des amies et gagner des récompenses (points, commissions) \\
+	\hline
+	\textbf{Préconditions} & Mariée connectée, compte actif \\
+	\hline
+	\textbf{Postconditions} & Lien généré, parrainages tracés, récompenses créditées \\
+	\hline
+	\textbf{Scénario nominal} &
+	\begin{compactenum}
+		\item Accès à l'écran Parrainage.
+		\item Affichage du lien, compteurs, gains.
+		\item Partage du lien via WhatsApp, SMS, réseaux.
+		\item Inscription de l'amie via le lien.
+		\item Enregistrement du parrainage en attente.
+		\item Activation de la récompense après vérification téléphone.
+		\item Commission de 1\% sur les achats du filleul.
+		\item Consultation des récompenses dans les onglets.
+	\end{compactenum} \\
+	\hline
+	\textbf{Scénario d'exception} &
+	\begin{compactitem}
+		\item Si l'amie parrainée s'inscrit mais n'a pas encore vérifié son numéro de téléphone, le système affiche le message "Récompense en attente de vérification téléphone" et le scénario reprend à l'étape 5.
+		\item Si le filleul passe une commande qui n'est pas encore livrée, le système affiche le message "Commission en attente de livraison" et le scénario reprend à l'étape 7.
+		\item Si la future mariée tente de partager un lien alors qu'elle n'est pas connectée, le système affiche le message "Veuillez vous connecter pour bénéficier du parrainage" et le scénario reprend à l'étape 1.
+	\end{compactitem} \\
+	\hline
+\end{longtable}
+
+\subsubsection{Cas d'utilisation 2 : Devenir VIP}
+
+\begin{longtable}{|p{3.5cm}|p{10cm}|}
+	\caption{Description textuelle du cas d'utilisation - Devenir VIP} \\
+	\hline
+	\textbf{Nom du cas} & Devenir VIP \\
+	\hline
+	\textbf{Acteurs} & Future mariée \\
+	\hline
+	textbf{Objectif} & Obtenir le statut VIP pour avantages exclusifs \\
+	\hline
+	\textbf{Préconditions} & Mariée connectée \\
+	\hline
+	\textbf{Postconditions} & Statut VIP activé, avantages disponibles \\
+	\hline
+	\textbf{Scénario nominal} &
+	\begin{compactenum}
+		\item Accès à l'écran Devenir VIP.
+		\item Affichage des deux méthodes et progression.
+		\item Éligibilité détectée $\rightarrow$ activation automatique.
+		\item Mise à jour de la base (\textit{is\_vip}=True).
+		\item Envoi d'une notification push et d'un email.
+		\item Affichage du badge VIP et accès aux prix VIP.
+	\end{compactenum} \\
+	\hline
+	\textbf{Scénario d'exception} &
+	\begin{compactitem}
+		\item Si la future mariée accède à l'écran VIP alors qu'elle n'a validé aucune des deux méthodes d'éligibilité, le système affiche les conditions restantes à remplir (profil complet + commande livrée OU 3 parrainages + 3 activités forum) et le scénario reprend à l'étape 2.
+		\item Si la future mariée est déjà VIP et tente d'accéder à nouveau à l'écran d'activation, le système affiche le message "Vous êtes déjà membre VIP" et le scénario se termine.
+		\item Si la future mariée remplit les conditions mais qu'une erreur réseau survient lors de l'activation, le système affiche le message "Erreur d'activation, veuillez réessayer" et le scénario reprend à l'étape 3.
+	\end{compactitem} \\
+	\hline
+\end{longtable}
+\subsubsection{Cas d'utilisation 3 : Notifications (push, email, SMS)}
+
+\begin{longtable}{|p{3.5cm}|p{10cm}|}
+	\caption{Description textuelle du cas d'utilisation - Notifications (push, email, SMS)} \\
+	\hline
+	\textbf{Nom du cas} & Notifications (push, email, SMS) \\
+	\hline
+	\textbf{Acteurs} & Future mariée (réceptrice) / Système (émetteur) \\
+	\hline
+	\textbf{Objectif} & Informer l'utilisatrice des événements importants \\
+	\hline
+	\textbf{Préconditions} & Mariée connectée, préférences configurées \\
+	\hline
+	\textbf{Postconditions} & Notification reçue sur les canaux activés \\
+	\hline
+	\textbf{Scénario nominal} &
+	\begin{compactenum}
+		\item Événement déclencheur (commande, forum, parrainage, promotion).
+		\item Appel à \texttt{MobileNotificationService.send()}.
+		\item Vérification des préférences (catégorie + canaux).
+		\item Création de la notification en base.
+		\item Envoi push (FCM) si activé.
+		\item Envoi email (Graph API) si activé.
+		\item Envoi SMS (WinSMSPro) si activé.
+		\item Consultation dans l'écran Notifications.
+	\end{compactenum} \\
+	\hline
+	\textbf{Scénario d'exception} &
+	\begin{compactitem}
+		\item Si la future mariée a désactivé la catégorie de notification correspondante dans ses préférences, le système n'envoie aucune notification et le scénario s'arrête à l'étape 3.
+		\item Si le système tente d'envoyer une notification push mais qu'aucun token FCM n'est enregistré pour l'utilisatrice, le système ignore l'envoi push et passe au canal suivant (email ou SMS), le scénario reprend à l'étape 6.
+		\item Si une erreur survient lors de l'appel à FCM (token invalide ou expiré), le système désactive le token et affiche un log d'erreur, le scénario reprend à l'étape 6.
+		\item Si le template email correspondant à l'événement est inactif ou introuvable, le système n'envoie pas l'email et passe au canal suivant, le scénario reprend à l'étape 7.
+	\end{compactitem} \\
+	\hline
+\end{longtable}
+\section{Conception}
+\subsection{Diagramme de classes}
+\begin{figure}[H]
+	\centering
+	\makebox[\textwidth][c]{\includegraphics[height=0.90\textheight, keepaspectratio]{images/diagSprint5/DC_Sprint5.png}}
+	\caption{Diagramme de classes du cinquième sprint}
+	\label{fig:useclasse-globalsprint5}
+\end{figure}
+\subsection{Diagramme de séquence}
+Afin de mieux comprendre la communication entre l'utilisateur et le système, nous avons utilisé les diagrammes de séquences qui sont présentés en ce qui suit.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.80\textwidth]{images/diagSprint5/ds_notificationss.png}
+	\caption{Diagramme de séquence - notifications}
+	\label{fig:sequence_notifications}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.99\textwidth]{images/diagSprint5/ds_parrainage1.png}
+	\caption{Diagramme de séquence - parrainage}
+	\label{fig:sequence_parrainage}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\makebox[\textwidth][c]{\includegraphics[height=0.85\textheight, keepaspectratio]{images/diagSprint5/ds_devenirvip.png}}
+	\caption{Diagramme de séquence - Devenir VIP}
+	\label{fig:sequence_devenir_vip}
+\end{figure}
+\section{Réalisation}
+\subsection{Interfaces Devenir VIP et notifications}
+La figure~\ref{fig:devenirvip-notifications} présente les interfaces Devenir VIP  et Notifications.
+L'interface  Devenir VIP  permet à la future mariée de consulter les conditions d'éligibilité au statut VIP ainsi que les avantages associés. Deux méthodes sont proposées pour obtenir ce statut : avoir un profil complet avec au moins une commande livrée, ou avoir réalisé trois parrainages et trois activités sur le forum. L'activation est automatique et offre des prix préférentiels ainsi qu'un badge VIP.
+L'interface des notifications centralise l'ensemble des alertes reçues par l'utilisatrice (commandes, forum, parrainage, VIP, messagerie). Chaque notification non lue est signalée visuellement et est cliquable pour un accès direct à l'écran correspondant.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint5/DevenirVip1.jpg}
+		\caption{Interface Devenir VIP}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint5/Devenirvip2.jpg}
+		\caption{Suite interface devenir VIP}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint5/notifications.jpg}
+		\caption{Interface notifications}
+	\end{subfigure}
+	\caption{Interfaces devenir vip et notifications}
+	\label{fig:devenirvip-notifications}
+\end{figure}
+\subsection{Interfaces Parrainage}
+
+La figure~\ref{fig:parrainage} présente les différentes interfaces du système de parrainage. Cette figure illustre l'écran principal, le modal de partage et le détail des gains : code unique, partage (SMS/email/réseaux sociaux), nombre de filleuls, total des gains, solde utilisable, points en attente (validation téléphone), et détail des points (gagnés, en attente, disponibles, utilisés).
+
+\begin{figure}[H]
+	\centering
+	\begin{minipage}{0.30\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint5/parrainage1.jpg}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.30\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint5/parrainage2.jpg}
+	\end{minipage}
+	\hfill
+	\begin{minipage}{0.30\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint5/parrainage3.jpg}
+	\end{minipage}
+	\caption{Interfaces de parrainage}
+	\label{fig:parrainage}
+\end{figure}
+La figure~\ref{fig:parrainage-suite} présente quant à elle le détail des commissions, les récompenses d'inscription (en attente/activées) ainsi que le tableau de bord récapitulatif des parrainages réalisés.
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint5/parrainage4.jpg}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint5/parrainage5.jpg}
+	\end{subfigure}
+	\caption{Suite interfaces de parrainage}
+	\label{fig:parrainage-suite}
+\end{figure}
+\subsection{Interfaces déploiement}
+\section{Test et validation}
+Au cours du cinquième sprint de notre projet, nous avons effectué une série de tests rigoureux pour valider les nouvelles fonctionnalités développées et les améliorations apportées.
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+Le Sprint 5 a permis de finaliser l'ensemble des fonctionnalités avancées de l'application, à savoir le programme de parrainage, le statut VIP, ainsi que le système de notifications multi-canaux (push, email, SMS). Ces fonctionnalités renforcent l'engagement des utilisatrices en les récompensant pour leur fidélité et leur activité sur la plateforme. L'intégration d'un système de points et de commissions pour le parrainage, couplée à une activation automatique du statut VIP, offre une expérience motivante et personnalisée. Les notifications en temps réel assurent un suivi efficace des événements importants (commandes, forum, promotions, rappels).
+
+Ce sprint finalise ainsi le développement de l'application JHEZI, qui répond désormais à l'ensemble des objectifs fonctionnels et non fonctionnels définis en début de projet. Le déploiement complet de l'application en environnement de production marque l'aboutissement de ce projet ambitieux et la mise à disposition de JHEZI aux utilisatrices finales. L'application constitue une solution mobile complète, performante et sécurisée pour l'organisation et la gestion intégrée des préparatifs de mariage.

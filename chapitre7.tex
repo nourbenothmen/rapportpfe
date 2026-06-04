@@ -1,0 +1,287 @@
+% !TeX root = ../main.tex
+% Fichier : chapitre7.tex
+% Chapitre 7 - Sprint 4 : Boutique, panier ,commande et suggestions
+\typeout{=== DEBUT DE FICHIER : CHAPTER = \thechapter ===}
+
+\chapter{Sprint 4 : E-commerce et recommandations de produits}
+
+
+
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Le quatrième et dernier sprint est consacré aux fonctionnalités avancées de l'application, visant à enrichir l'expérience utilisateur et à fidéliser la future mariée. Il intègre la boutique en ligne avec la gestion complète du panier et des commandes, le système de parrainage, le statut VIP, les suggestions intelligentes de produits ainsi que les notifications (SMS, email et push). L'objectif est de fournir une plateforme complète, interactive et personnalisée, favorisant l'engagement et la satisfaction des utilisatrices.
+
+\section{Backlog du Sprint 4 : E-commerce et recommandations de produits}
+
+Le backlog du Sprint 4 regroupe l'ensemble des fonctionnalités liées à la boutique en ligne, à la gestion du panier, aux commandes ainsi qu'aux suggestions intelligentes de produits. Les user stories suivantes ont été identifiées et priorisées selon leur importance.
+
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{2.5cm}|c|}
+	\caption{Backlog du Sprint 4} \\
+	\hline
+	\textbf{ID} & \textbf{User story} & \textbf{Tâches principales} & \textbf{User} & \textbf{Durée (jours)} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{ID} & \textbf{User story} & \textbf{Tâches principales} & \textbf{User} & \textbf{Durée (jours)} \\
+	\hline
+	\endhead
+	
+	US-18 & En tant que future mariée, je veux parcourir la boutique en ligne & 
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Afficher le catalogue de produits par catégorie
+		\item Rechercher un produit par mot-clé
+		\item Consulter la fiche détaillée d’un produit (prix, description, image)
+		\item Filtrer les produits par prix et catégorie
+	\end{itemize} & Nour Elhouda Ben Othmen & 6 \\
+	\hline
+	
+	US-19 & En tant que future mariée, je veux gérer mon panier et passer commande & 
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Ajouter un produit au panier
+		\item Modifier la quantité d’un produit dans le panier
+		\item Supprimer un produit du panier
+		\item Valider la commande.
+	\end{itemize} & Nour Elhouda Ben Othmen & 4 \\
+	\hline
+	
+	US-20 & En tant que future mariée, je veux suivre mes commandes & 
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Consulter l’historique de mes commandes
+		\item Voir le statut d’une commande (en attente, expédiée, livrée)
+		\item Recevoir des notifications de suivi de commande
+	\end{itemize} & Nour Elhouda Ben Othmen & 3 \\
+	\hline
+	
+	US-21 & En tant que future mariée, je veux recevoir des suggestions intelligentes & 
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Recevoir des suggestions de produits non encore achetés
+		\item Afficher une section "Suggestions pour vous"
+		\item Baser les suggestions sur l’historique d’achat et les favoris
+	\end{itemize} & Nour Elhouda Ben Othmen & 5 \\
+	\hline
+	
+	\multicolumn{4}{|c|}{\textbf{Total Sprint 4}} & \textbf{18} \\
+	\hline
+	
+\end{longtable}
+
+\section{Analyse et spécifications des besoins}
+Conformément aux exigences définies pour le premier sprint, nous allons fournir les éléments suivants : les diagrammes des cas d'utilisation pour l'authentification et la gestion des utilisateurs, leurs descriptions textuelles, les écrans IHM correspondants, ainsi que les diagrammes de séquence et de classes. Cela nous aidera à mieux comprendre les besoins fonctionnels présentés. 
+
+\subsection{Diagramme du cas d’utilisation du sprint 4}
+
+Les diagrammes de cas d'utilisation sont des représentations UML qui permettent d'obtenir une vision d'ensemble du fonctionnement du système logiciel.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1.1\textwidth]{images/diagSprint4/DCU_sprint4.jpg}
+	\caption{Diagramme de cas d'utilisation du sprint 4}
+	\label{fig:usecase-sprint4}
+\end{figure}
+
+\subsection{Descriptions textuelles des cas d'utilisation - Sprint 4}
+
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlength{\textfloatsep}{6pt plus 1pt minus 1pt}
+\setlength{\intextsep}{6pt plus 1pt minus 1pt}
+\setlength{\parskip}{0pt}
+\setlength{\parsep}{0pt}
+
+\subsubsection{Cas d'utilisation 1 : Consulter les suggestions intelligentes}
+\begin{longtable}{|p{3.5cm}|p{10cm}|}
+	\caption{Description textuelle du cas d'utilisation - Consulter les suggestions intelligentes} \\
+	\hline
+	\textbf{Nom du cas} & Consulter les suggestions intelligentes \\
+	\hline
+	\textbf{Acteurs} & Future mariée \\
+	\hline
+	\textbf{Objectif} & Recevoir des recommandations de produits personnalisées \\
+	\hline
+	\textbf{Préconditions} & Mariée connectée, budget défini ou liste de souhaits existante \\
+	\hline
+	\textbf{Postconditions} & Suggestions affichées avec actions possibles \\
+	\hline
+	\textbf{Scénario nominal} &
+	\begin{compactenum}
+		\item Accès à l'écran "Suggestions".
+		\item Affichage du tableau de bord (budget, stats).
+		\item Chargement des suggestions actives.
+		\item Affichage des cartes (produit, prix, raison).
+		\item Actions possibles : ajouter au panier, plus tard, ignorer, voir détails.
+	\end{compactenum} \\
+	\hline
+	\textbf{Scénario d'exception} &
+	\begin{compactitem}
+		\item Si la future mariée accède à l'écran "Suggestions" alors qu'aucune suggestion n'est disponible, le système affiche le message "Aucune suggestion disponible pour le moment" et un bouton "Générer des suggestions" apparaît, le scénario reprend à l'étape 3 après la génération.
+		\item Si la future mariée tente d'ajouter au panier un produit en rupture de stock, le système affiche le message "Produit indisponible" et désactive le bouton "Ajouter au panier", le scénario reprend à l'étape 4.
+		\item Si la future mariée consulte un produit dont le prix dépasse le budget restant, le système affiche un badge "Hors budget" sur la carte du produit et le scénario reprend à l'étape 4.
+	\end{compactitem} \\
+	\hline
+\end{longtable}
+
+\subsubsection{Cas d'utilisation 2 : Gérer le panier}
+\begin{longtable}{|p{3.5cm}|p{10cm}|}
+	\caption{Description textuelle du cas d'utilisation - Gérer le panier} \\
+	\hline
+	\textbf{Nom du cas} & Gérer le panier \\
+	\hline
+	\textbf{Acteurs} & Future mariée \\
+	\hline
+	\textbf{Objectif} & Visualiser, modifier ou supprimer des produits avant commande \\
+	\hline
+	\textbf{Préconditions} & Mariée connectée, panier non vide \\
+	\hline
+	\textbf{Postconditions} & Panier mis à jour, total recalculé \\
+	\hline
+	\textbf{Scénario nominal} &
+	\begin{compactenum}
+		\item Accès à l'écran "Mon panier".
+		\item Affichage des produits (image, nom, prix, quantité).
+		\item Modification des quantités (augmenter/diminuer).
+		\item Suppression éventuelle d'un produit.
+		\item Recalcul automatique des totaux.
+		\item Accès au checkout via "Commander".
+	\end{compactenum} \\
+	\hline
+	\textbf{Scénario d'exception} &
+	\begin{compactitem}
+		\item Si la future mariée accède à l'écran "Mon panier" alors que le panier est vide, le système affiche le message "Votre panier est vide" et un bouton "Continuer mes achats", le scénario reprend à l'étape 1 après redirection vers la boutique.
+		\item Si la future mariée diminue la quantité d'un produit jusqu'à zéro, le système supprime automatiquement le produit du panier et affiche un message "Produit supprimé du panier", le scénario reprend à l'étape 2.
+		\item Si la future mariée n'est pas VIP, le système affiche les prix standards sans les réductions VIP, le scénario reprend normalement à l'étape 2.
+	\end{compactitem} \\
+	\hline
+\end{longtable}
+
+\subsubsection{Cas d'utilisation 3 : Passer commande}
+\begin{longtable}{|p{3.5cm}|p{10cm}|}
+	\caption{Description textuelle du cas d'utilisation - Passer commande} \\
+	\hline
+	\textbf{Nom du cas} & Passer commande \\
+	\hline
+	\textbf{Acteurs} & Future mariée \\
+	\hline
+	\textbf{Objectif} & Finaliser l'achat et créer la commande \\
+	\hline
+	\textbf{Préconditions} & Mariée connectée, panier non vide \\
+	\hline
+	\textbf{Postconditions} & Commande créée, panier vidé, stock diminué \\
+	\hline
+	\textbf{Scénario nominal} &
+	\begin{compactenum}
+		\item Accès à l'écran "Récapitulatif".
+		\item Affichage des produits, sous-total, livraison, total.
+		\item Validation de la commande.
+		\item Création de la commande en base.
+		\item Diminution des stocks.
+		\item Création de commission de parrainage si filleul.
+		\item Vidage du panier.
+		\item Affichage de l'écran de confirmation.
+	\end{compactenum} \\
+	\hline
+	\textbf{Scénario d'exception} &
+	\begin{compactitem}
+		\item Si la future mariée tente de passer commande alors que le panier est vide, le système affiche le message "Impossible de passer commande, votre panier est vide" et redirige vers la boutique, le scénario reprend à l'étape 1.
+		\item Si la future mariée valide la commande mais qu'une erreur réseau survient, le système affiche le message "Erreur de connexion, veuillez réessayer" et le scénario reprend à l'étape 3.
+		\item Si la future mariée valide la commande mais qu'un produit n'est plus en stock suffisant, le système affiche le message "Stock insuffisant pour un ou plusieurs produits" et annule la commande, le scénario reprend à l'étape 2.
+	\end{compactitem} \\
+	\hline
+\end{longtable}
+\section{Conception}
+\subsection{Diagramme de classes}
+\begin{figure}[H]
+	\centering
+	\caption{Diagramme de classes du quatrième sprint}
+	\label{fig:diagclasse-globalsprint4}
+	\makebox[\textwidth][c]{\includegraphics[height=0.94\textheight, keepaspectratio]{images/diagSprint4/DC_Sprint4.png}}
+\end{figure}
+\subsection{Diagramme de séquence}
+Afin de mieux comprendre la communication entre l’utilisateur et le système, nous avons utilisé les diagrammes de séquences qui sont présentés en ce qui suit. 
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.80\textwidth]{images/diagSprint4/ds_suggestions.png}
+	\caption{Diagramme de séquence - suggestions des produits}
+	\label{fig:suggestions}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.68\textwidth]{images/diagSprint4/ds_gererpanier.png}
+	\caption{Diagramme de séquence - gérer panier}
+	\label{fig:gérerpanier}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.72\textwidth]{images/diagSprint4/ds_passercommande.png}
+	\caption{Diagramme de séquence - passer commande}
+	\label{fig:passercommande}
+\end{figure}
+\section{Réalisation}
+
+\subsection{Interfaces boutique et détails d'un produit}
+La figure~\ref{fig:boutique-details-produit} présente les interfaces de la boutique et des détails d’un produit. L’interface de la boutique comprend un accès aux suggestions de produits, une organisation hiérarchique des catégories (catégories, sous-catégories et sous-sous-catégories), une barre de recherche ainsi que des filtres facilitant la navigation. Les produits sont regroupés par catégorie et peuvent être ajoutés à la liste de souhaits ou au panier. Les utilisatrices disposant du badge VIP bénéficient de prix exclusifs.
+En sélectionnant un produit, la future mariée accède à son interface de détails affichant les images, le prix, la description et des produits similaires. Elle peut également choisir la quantité souhaitée, le montant étant calculé automatiquement avant l’ajout au panier.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint4/Boutique.jpg}
+		\caption{Interface boutique}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint4/boutique1.jpg}
+		\caption{Interface suite boutique}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint4/DetailsProduits.jpg}
+		\caption{Interface détails d'un produit}
+	\end{subfigure}
+	\caption{Interfaces boutique et détails d'un produit}
+	\label{fig:boutique-details-produit}
+\end{figure}
+
+\subsection{Interfaces de suggestion, panier et passage de commande}
+La figure~\ref{fig:suggestion-panier-commande} présente les interfaces de suggestions, du panier et du passage de commande. L’interface de suggestions affiche un résumé du budget des préparatifs (budget total, montant dépensé et restant) ainsi que des statistiques sur les suggestions de produits. Elle propose également une liste de produits suggérés en fonction des préparatifs du mariage, avec la possibilité de les ajouter au panier, de les ignorer ou de les consulter ultérieurement.
+
+L’interface du panier regroupe les produits sélectionnés avec leurs informations principales (image, nom, quantité et prix) et permet leur suppression avant validation.
+
+Enfin, l’interface de passage de commande présente un récapitulatif des produits ajoutés au panier ainsi que les informations financières associées, notamment le montant total, les frais de livraison, les économies VIP éventuelles et le total à payer.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint4/suggestion2.jpg}
+		\caption{Interface suggestions}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint4/Panier.jpg}
+		\caption{Interface panier}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint4/passercommande.jpg}
+		\caption{Interface passage de commande}
+	\end{subfigure}
+	\caption{Interfaces de suggestion, panier et passage de commande}
+	\label{fig:suggestion-panier-commande}
+\end{figure}
+\section{Test et validation}
+Au cours du quatrième sprint de notre projet, nous avons effectué une série de tests rigoureux pour valider les nouvelles fonctionnalités développées et les améliorations apportées.
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+Le Sprint 4 a permis de finaliser la phase e-commerce de l'application avec le développement de la boutique en ligne complète et du système intelligent de recommandations de produits. Ces fonctionnalités transforment JHEZI en une plateforme commerciale offrant à la future mariée une expérience d'achat personnalisée et fluide, adaptée à ses besoins spécifiques et à son budget.
+
+Le Sprint 5 marquera l'étape finale du projet avec l'implémentation des mécanismes de fidélisation utilisateur, l'intégration complète des notifications multi-canaux (SMS, email et push), ainsi que le déploiement de l'application en environnement de production. Ces dernières fonctionnalités consolideront JHEZI comme une solution mobile aboutie et complète pour l'organisation des préparatifs de mariage.

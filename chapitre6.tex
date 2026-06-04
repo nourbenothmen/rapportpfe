@@ -1,0 +1,350 @@
+% !TeX root = ../main.tex
+% Fichier : chapitre6.tex
+% Chapitre 6 - Sprint 3 : Forum, préparatifs, achats et budget
+\typeout{=== DEBUT DE FICHIER : CHAPTER = \thechapter ===}
+
+\chapter{Sprint 3 : Gestion communautaire, préparatifs et suivi budgétaire}
+\markboth{Chapitre 6 : Sprint 3 : Forum, préparatifs, achats et budget}{}
+\thispagestyle{fancy}
+
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Le troisième sprint est consacré aux fonctionnalités sociales et organisationnelles de l'application. Il vise à offrir à la future mariée un espace d'échange via un forum communautaire, ainsi qu'un suivi personnalisé de ses préparatifs, de ses achats et de son budget. L'objectif est de centraliser toutes les informations liées à l'organisation du mariage pour une gestion plus efficace et sereine
+
+\section{Backlog du Sprint 3 : Gestion communautaire, préparatifs et suivi budgétaire}
+
+Le backlog du Sprint 3 regroupe l'ensemble des fonctionnalités liées au forum, à la gestion des préparatifs, aux achats et au suivi budgétaire. Les user stories suivantes ont été identifiées et priorisées selon leur importance.
+
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{5cm}|>{\raggedright\arraybackslash}p{2.5cm}|c|}
+	\caption{Backlog du Sprint 3} \\
+	\hline
+	\textbf{ID} & \textbf{User story} & \textbf{Tâches principales} & \textbf{User} & \textbf{Durée (jours)} \\
+	\hline
+	\endfirsthead
+	\hline
+	\textbf{ID} & \textbf{User story} & \textbf{Tâches principales} & \textbf{User} & \textbf{Durée (jours)} \\
+	\hline
+	\endhead
+	
+	US-14 & En tant que future mariée, je veux participer au forum & 
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Poser une question (créer un sujet)
+		\item Répondre à une question
+		\item Liker une question ou réponse
+		\item Consulter la liste des questions et réponses
+	\end{itemize} & Nour Elhouda Ben Othmen & 5 \\
+	\hline
+	
+	US-15 & En tant que future mariée, je veux consulter les préparatifs par catégorie & 
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Afficher la liste des préparatifs par catégorie (robe, fleurs, musique, etc.)
+		\item Rechercher un préparatif par mot-clé
+		\item Afficher la quantité recommandée pour chaque produit
+	\end{itemize} & Nour Elhouda Ben Othmen & 4 \\
+	\hline
+	
+	US-16 & En tant que future mariée, je veux gérer mes achats & 
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Consulter la liste de mes achats.
+		\item Marquer un produit comme acheté.
+		\item Modifier un achat (quantité, prix, commentaire).
+		\item Supprimer un achat.
+	\end{itemize} & Nour Elhouda Ben Othmen & 5 \\
+	\hline
+	
+	US-17 & En tant que mariée, je veux suivre mon budget & 
+	\begin{itemize}[nosep, leftmargin=*, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt]
+		\item Gérer le budget des préparatifs maison par catégorie
+		\item Gérer le budget des prestataires par catégorie
+		\item Consulter le budget recalculé automatiquement (dépense et restant)
+		\item Consulter le budget total.
+	\end{itemize} & Nour Elhouda Ben Othmen & 4 \\
+	\hline
+	
+	\multicolumn{4}{|c|}{\textbf{Total Sprint 3}} & \textbf{18} \\
+	\hline
+	
+\end{longtable}
+\section{Analyse et spécifications des besoins}
+Conformément aux exigences définies pour le premier sprint, nous allons fournir les 
+éléments suivants : les diagrammes des cas d'utilisation pour l'authentification et la gestion des 
+utilisateurs, leurs descriptions textuelles, les écrans IHM correspondants, ainsi que les 
+diagrammes de séquence et de classes. Cela nous aidera à mieux comprendre les besoins 
+fonctionnels présentés. 
+
+\subsection{Diagramme du cas d’utilisation du sprint 3}
+
+Les diagrammes de cas d'utilisation sont des représentations UML qui permettent d'obtenir une vision d'ensemble du fonctionnement du système logiciel.
+\begin{figure}[H]
+	\centering
+	\makebox[\textwidth][c]{\includegraphics[height=0.75\textheight, keepaspectratio]{images/diagrammessprint3/DCU_sprint3.png}}
+		\caption{Diagramme de cas d'utilisation global du sprint 3}
+	\label{fig:usecase-dcusprint3}
+\end{figure}
+
+\subsection{Descriptions textuelles des cas d'utilisation - Sprint 3}
+
+\raggedbottom
+\setlength{\textfloatsep}{2pt}
+\setlength{\intextsep}{2pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{2pt}
+\subsubsection{Cas d'utilisation 1 : Participer au forum}
+\begin{table}[H]
+	\centering
+	\caption{Description textuelle du cas d'utilisation - Participer au forum}
+	\label{tab:uc_participerforum}
+	\begin{tabular}{|p{3.5cm}|p{10cm}|}
+		\hline
+		\textbf{Nom du cas} & Participer au forum \\
+		\hline
+		\textbf{Acteurs} & Future mariée \\
+		\hline
+		\textbf{Objectif} & Échanger avec d'autres mariées (poser question, répondre, liker) \\
+		\hline
+		\textbf{Préconditions} & La future mariée est connectée \\
+		\hline
+		\textbf{Postconditions} & La question/réponse est publiée ou le like est enregistré \\
+		\hline
+		\textbf{Scénario nominal} &
+		\begin{compactenum}
+			\item Accès à la section forum.
+			\item Affichage des sujets existants.
+			\item Choix d'une action : poser question, répondre ou liker.
+			\item Publication ou enregistrement du like.
+			\item Mise à jour de l'affichage.
+		\end{compactenum} \\
+		\hline
+	\textbf{Scénario d'exception} &
+	\begin{compactitem}
+		\item Si la future mariée accède au forum alors qu'aucun sujet n'existe, le système affiche le message "Aucun sujet pour le moment" et le scénario reprend à l'étape 1.
+		\item Si la future mariée tente de publier une question ou une réponse avec un champ vide, le système affiche un message d'erreur "Veuillez remplir tous les champs" et le scénario reprend à l'étape 3.
+		\item Si la future mariée like deux fois la même question ou réponse, le système retire le like et le scénario reprend à l'étape 4.
+	\end{compactitem} \\
+	\hline
+	\end{tabular}
+\end{table}
+
+\subsubsection{Cas d'utilisation 2 : Gérer les achats et le budget}
+\begin{table}[H]
+	\centering
+	\caption{Description textuelle du cas d'utilisation - Gérer les achats et le budget}
+	\label{tab:uc_gererachatsbudget}
+	\begin{tabular}{|p{3.5cm}|p{10cm}|}
+		\hline
+		\textbf{Nom du cas} & Gérer les achats et le budget \\
+		\hline
+		\textbf{Acteurs} & Future mariée \\
+		\hline
+		\textbf{Objectif} & Suivre ses achats et visualiser l'impact sur le budget \\
+		\hline
+		\textbf{Préconditions} & La mariée est connectée et a consulté les préparatifs \\
+		\hline
+		\textbf{Postconditions} & Achat enregistré, modifié ou supprimé et budget recalculé \\
+		\hline
+		\textbf{Scénario nominal} &
+		\begin{compactenum}
+			\item Consultation de la liste des préparatifs.
+			\item Sélection d'un produit puis clic sur ``Marquer comme acheté''.
+			\item Enregistrement de l'achat (quantité, prix).
+			\item Recalcul automatique (dépense, restant).
+			\item Modification ou suppression possible.
+			\item Mise à jour du budget.
+		\end{compactenum} \\
+		\hline
+	\textbf{Scénario d'exception} &
+	\begin{compactitem}
+		\item Si la future mariée saisit un prix ou une quantité invalide (négatif ou nul), le système affiche le message "Veuillez saisir un prix et une quantité valides" et le scénario reprend à l'étape 3.
+		\item Si la future mariée clique sur "Supprimer", le système affiche un message de confirmation "Voulez-vous vraiment supprimer cet achat ?" et le scénario reprend à l'étape 5 après confirmation.
+	\end{compactitem} \\
+	\hline
+	\end{tabular}
+\end{table}
+
+\subsubsection{Cas d'utilisation 3 : Suivre le budget par catégorie}
+\begin{table}[H]
+	\centering
+	\caption{Description textuelle du cas d'utilisation - Suivre le budget par catégorie}
+	\label{tab:uc_suivrebudgetcategorie}
+	\begin{tabular}{|p{3.5cm}|p{10cm}|}
+		\hline
+		\textbf{Nom du cas} & Suivre le budget par catégorie \\
+		\hline
+		\textbf{Acteurs} & Future mariée \\
+		\hline
+		\textbf{Objectif} & Visualiser et gérer le budget réparti par catégorie \\
+		\hline
+		\textbf{Préconditions} & La future mariée est connectée \\
+		\hline
+		\textbf{Postconditions} & Budgets par catégorie enregistrés et total recalculé \\
+		\hline
+		\textbf{Scénario nominal} &
+		\begin{compactenum}
+			\item Accès à la section ``Budget''.
+			\item Affichage du budget total et des budgets par catégorie.
+			\item Saisie ou modification d'un budget par catégorie.
+			\item Recalcul automatique (somme, restant, pourcentage).
+			\item Consultation des dépenses associées.
+		\end{compactenum} \\
+		\hline
+	\textbf{Scénario d'exception} &
+	\begin{compactitem}
+		\item Si la future mariée saisit une valeur non numérique pour un budget de catégorie, le système affiche le message "Veuillez saisir une valeur numérique valide" et le scénario reprend à l'étape 3.
+		\item Si la future mariée saisit un budget négatif pour une catégorie, le système affiche le message "Le budget ne peut pas être négatif" et le scénario reprend à l'étape 3.
+	\end{compactitem} \\
+	\hline
+	\end{tabular}
+\end{table}
+\section{Conception}
+\subsection{Diagramme de classes}
+\begin{figure}[H]
+	\centering
+	\makebox[\textwidth][c]{\includegraphics[height=0.80\textheight, keepaspectratio]{images/diagrammessprint3/Dc_sprint3.png}}
+	\caption{Diagramme de classes du troisième sprint}
+	\label{fig:diagclasses-globalsprint3}
+\end{figure}
+\subsection{Diagramme de séquence}
+Afin de mieux comprendre la communication entre l’utilisateur et le système, nous avons utilisé 
+les diagrammes de séquences qui sont présentés en ce qui suit. 
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.82\textwidth]{images/diagrammessprint3/ds_poserquestionetrepondre.png}
+	\caption{Diagramme de séquence - Poser une question et répondre}
+	\label{fig:sequence_poser une question et répondre}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{images/diagrammessprint3/ds_consultation_details_liker.png}
+	\caption{Diagramme de séquence - Consultation des questions ,leurs détails et liker une question}
+	\label{fig:sequence_consultation_question_details_liker}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{images/diagrammessprint3/ds_marqueracheté.png}
+	\caption{Diagramme de séquence - Marquage d’un produit comme acheté et mise à jour du budget}
+	\label{fig:sequence_marquéproduitacheté_misàjourbudget}
+\end{figure}
+
+\section{Réalisation}
+\subsection{Interfaces Forum}
+La figure~\ref{fig:forum} présente les interfaces du forum de l'application.
+La première interface affiche la liste des questions publiées par les futures mariées ; chaque question peut être aimée ou le like retiré directement depuis la liste. La deuxième interface permet à la future mariée de poser une nouvelle question en saisissant son contenu et en joignant jusqu'à trois images, puis en cliquant sur \textit{Envoyer} ; la question est d'abord soumise à la validation de l'administrateur de l'application avant d'être publiée. La troisième interface affiche les réponses associées à une question ; la future mariée peut répondre à la question, aimer ou retirer son like sur la question ainsi que sur
+chacune des réponses.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint3/Forum2.jpg}
+		\caption{Interface forum}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint3/PoserQuestion1.jpg}
+		\caption{Interface poser une question}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint3/Reponses.jpg}
+		\caption{Interface des réponses}
+	\end{subfigure}
+	\caption{Interfaces forum}
+	\label{fig:forum}
+\end{figure}
+\subsection{Interfaces des préparatifs}
+La figure~\ref{fig:preparatifs} présente les interfaces de gestion des préparatifs
+de mariage. La première interface s'affiche lorsque la future mariée accède à l'onglet \textit{Préparatifs} depuis la barre de navigation ; elle liste l'ensemble des catégories de préparatifs maison (cuisine, décoration, etc.).
+En sélectionnant une catégorie, elle est redirigée vers la deuxième interface qui
+affiche la liste des produits à acheter sous forme de cartes, chacune présentant
+l'image du produit, son nom et la quantité recommandée. Les cartes affichées en vert indiquent les produits déjà marqués comme achetés.
+Un icône \textit{boutique} est également disponible sur chaque carte afin de
+rediriger la future mariée vers les produits similaires disponibles dans la boutique de l'application. La troisième interface est un modal d'achat qui s'affiche lorsque la future mariée souhaite marquer un produit comme acheté ; elle y renseigne la quantité achetée, le prix total en TND, le lieu d'achat ainsi que des remarques optionnelles
+(couleur, cadeau, etc.).
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint3/categoriesdespreparatifs.jpg}
+		\caption{Interface des catégories des préparatifs}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint3/listepreparatifs.jpg}
+		\caption{Interface liste préparatifs}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint3/MarquerAchat.jpg}
+		\caption{Interface marquer comme acheté}
+	\end{subfigure}
+	\caption{Interfaces des préparatifs}
+	\label{fig:preparatifs}
+\end{figure}
+\subsection{Interfaces de mes achats}
+La figure~\ref{fig:achat} présente les interfaces de gestion des achats de la future mariée. En haut de la première interface, une carte mariage affiche l'image de couverture, le nom du partenaire, le nom de la future mariée, la date du mariage ainsi qu'un compteur indiquant le nombre de jours restants avant le jour J. Un bouton \textit{Gérer votre budget} est également disponible pour accéder au suivi budgétaire. En dessous, la section \textit{Mes achats} liste les produits marqués comme achetés, classés par catégorie, avec le nombre total d'articles et le total dépensé en TND. Un bouton de suppression est disponible sur chaque produit ; sa suppression entraîne le recalcul automatique du budget restant et du budget dépensé. En cliquant sur une carte produit, un modal s'affiche (troisième interface) présentant les détails de l'achat (quantité, prix, lieu d'achat, remarques) que la future mariée peut modifier à tout moment.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint3/mesachats.jpg}
+		\caption{Interface mes achats}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint3/mes_achats2.jpg}
+		\caption{Interface suite de mes achats}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint3/details-achat.jpg}
+		\caption{Interface détails achat}
+	\end{subfigure}
+	\caption{Interfaces de mes achats}
+	\label{fig:achat}
+\end{figure}
+\subsection{Interfaces gestion budget}
+La figure~\ref{fig:budget} présente les interfaces de gestion du budget mariage. En cliquant sur le bouton \textit{Gérez votre budget} depuis l’interface \textit{Mes achats}, la future mariée accède à une interface composée de trois onglets : \textit{Global}, \textit{Préparatifs} et \textit{Prestataires}.
+L’onglet \textit{Global} affiche une vue d’ensemble du budget du mariage, incluant les montants dépensé et restant, ainsi que le pourcentage de dépense. Il présente également un récapitulatif des budgets consacrés aux préparatifs et aux prestataires.
+Les onglets \textit{Préparatifs} et \textit{Prestataires} permettent de définir un budget pour chaque catégorie et de suivre les principaux indicateurs financiers : budget total, montant dépensé, montant restant et pourcentage de dépense.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint3/budgetglobale.jpg}
+		\caption{Interface budget totale}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint3/budgetjhez.jpg}
+		\caption{Interface budget des préparatifs}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint3/budgetprestataires.jpg}
+		\caption{Interface budget des prestataires}
+	\end{subfigure}
+	\caption{Interfaces gestion budget}
+	\label{fig:budget}
+\end{figure}
+
+
+\section{Test et validation}
+Au cours du troisième sprint de notre projet, nous avons effectué une série de tests rigoureux pour valider les nouvelles fonctionnalités développées et les améliorations apportées.
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+Le Sprint 3 a permis de développer les fonctionnalités communautaires et organisationnelles de l'application, notamment le forum interactif, la gestion des préparatifs par catégorie, ainsi que le suivi des achats et du budget. Le recalcul automatique du budget (dépense et restant) à chaque action sur les achats a été implémenté avec succès. Les objectifs fixés ont été atteints dans le délai imparti de 18 jours. Ce sprint constitue une avancée majeure vers une gestion centralisée et efficace du mariage pour la future mariée.
+Le Sprint 4 marquera la transition vers la phase e-commerce de l'application avec le développement de la boutique en ligne complète et du système de recommandations intelligentes de produits. Cette nouvelle étape transformera Jhezi en une plateforme commerciale offrant à l'utilisatrice une expérience d'achat personnalisée et fluide.

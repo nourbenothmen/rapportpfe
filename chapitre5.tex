@@ -1,0 +1,403 @@
+% !TeX root = ../main.tex
+% Fichier : chapitre5.tex
+% Chapitre 5 - Sprint 2 : Annuaire, recherche, réservation et messagerie
+\typeout{=== DEBUT DE FICHIER : CHAPTER = \thechapter ===}
+
+\chapter{Sprint 2 : Gestion des prestataires, recherche, réservation et messagerie}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Ce deuxième sprint est dédié à la mise en place de l'annuaire des prestataires ainsi qu'à la recherche avancée. L'objectif principal est de permettre à la future mariée de consulter les prestataires par catégorie, d'appliquer des filtres (gouvernorat, budget, services), visualiser les fiches détaillées et réserver un pack dans une date et heure précis. Ce sprint inclut également la gestion des avis et des notes, afin d'aider les utilisatrices dans leur choix.
+
+\section{Backlog du Sprint 2 : Gestion des prestataires, recherche, réservation et messagerie}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{5.2cm}|>{\raggedright\arraybackslash}p{2.5cm}|c|}
+	\caption{Backlog du Sprint 2} \\
+	\hline
+	\textbf{ID} & \textbf{User story} & \textbf{Tâches principales} & \textbf{User} & \textbf{Durée (jours)} \\
+	\hline
+	\endfirsthead
+	
+	\hline
+	\textbf{ID} & \textbf{User story} & \textbf{Tâches principales} & \textbf{User} & \textbf{Durée (jours)} \\
+	\hline
+	\endhead
+	
+	US-08 & En tant que visiteur, je peux rechercher un prestataire et appliquer plusieurs filtres afin de trouver rapidement un service correspondant à mes besoins. &
+	\begin{itemize}
+		\item Concevoir l’interface d’affichage des catégories de prestataires.
+		\item Mettre en place une recherche par nom et par catégorie.
+		\item Ajouter des filtres par gouvernorat, budget et services.
+		\item Mettre à jour les résultats en temps réel selon les critères sélectionnés.
+		\item Présenter les prestataires sous forme de cartes avec pagination.
+	\end{itemize}
+	& BEN OTHMEN Nour Elhouda & 3 \\
+	\hline
+	
+	US-09 & En tant que visiteur je peux consulter les prestataires appartenant à une catégorie donnée. &
+	\begin{itemize}
+		\item Développer l’interface des prestataires sous forme de cartes.
+		\item Présenter les informations essentielles telles que le nom, la note moyenne, le prix indicatif et l’image.
+		\item Intégrer un mécanisme de pagination afin de faciliter la navigation entre les résultats.
+	\end{itemize}
+	& BEN OTHMEN Nour Elhouda & 2 \\
+	\hline
+	
+	US-10 & En tant que visiteur je peux consulter les détails d’un prestataire. &
+	\begin{itemize}
+		\item Développer l'interface  présentant les informations complètes d'un prestataire.
+		\item Afficher les images, la biographie, les coordonnées et les liens vers les réseaux sociaux,la localisation.
+		\item Présenter également les services proposées, les packs, l’album photos.
+	\end{itemize}
+	& BEN OTHMEN Nour Elhouda & 4 \\
+	\hline
+	
+	US-11 & En tant que future mariée je peux réserver un pack et payer une avance. &
+	\begin{itemize}
+		\item Développer l'interface permettant la réservation et le paiement.
+		\item Permettre la sélection d’un pack et d’une date à partir d’un calendrier.
+		\item Collecter les informations nécessaires à la réservation(date disponible, date indisponible, date réservé).
+		\item Confirmer la réservation et payer une avance(optionnelle) .
+	\end{itemize}
+	& BEN OTHMEN Nour Elhouda & 3 \\
+	\hline
+	
+	US-12 & En tant que future mariée je peut consulter et publier des avis et des notes. &
+	\begin{itemize}
+		\item Développer un formulaire de dépôt d’avis(commentaire et note).
+		\item Afficher le totale des avis existants ainsi que la note moyenne associée au prestataire.
+		\item Permettre à l’utilisatrice d’évaluer la qualité du service rendu.
+	\end{itemize}
+	& BEN OTHMEN Nour Elhouda & 2 \\
+	\hline
+	
+	US-13 & En tant que future mariée ou prestataire, je peux communiquer en temps réel afin d’échanger des messages, modifier le dernier message ou le supprimer dans un délai limité. &
+	\begin{itemize}
+		\item Développer l'interface de la conversation.
+		\item Mettre en place une communication en temps réel à l’aide de WebSocket.
+		\item Permettre l’envoi de messages textuels et d’images.
+		\item Conserver l’historique des échanges.
+		\item Autoriser la modification du dernier message pendant 5 minutes.
+		\item Autoriser la suppression du dernier message pendant 5 minutes.
+	\end{itemize}
+	& BEN OTHMEN Nour Elhouda & 4 \\
+	\hline
+	
+	\multicolumn{4}{|c|}{\textbf{Total Sprint 2}} & \textbf{18} \\
+	\hline
+\end{longtable}
+%\markboth{Chapitre 5 : Sprint 2 : Annuaire, recherche, réservation et messagerie}{}
+\section{Analyse et spécifications des besoins}
+Conformément aux exigences définies pour le deuxième sprint, nous allons fournir les 
+éléments suivants : les diagrammes des cas d'utilisation pour l'annuaire et recherche des prestataires, leurs descriptions textuelles, les écrans IHM correspondants, ainsi que les 
+diagrammes de séquence et de classes. Cela nous aidera à mieux comprendre les besoins 
+fonctionnels présentés. 
+\subsection{Diagramme du cas d'utilisation du sprint 2}
+
+Les diagrammes de cas d'utilisation sont des représentations UML qui permettent d'obtenir une vision d'ensemble du fonctionnement du système logiciel.
+\begin{figure}[H]
+	\centering
+	\makebox[\textwidth][c]{\includegraphics[height=0.7\textheight, keepaspectratio]{images/diagrammessprint2/DCU_sprint2.jpg}}
+	\caption{Diagramme de cas d'utilisation du deuxième sprint}
+	\label{fig:usecase-dcusprint2}
+\end{figure}
+\subsection{Descriptions textuelles des cas d'utilisation - Sprint 2}
+
+\subsubsection{Cas d'utilisation 1 : Rechercher un prestataire}
+\begin{table}[H]
+	\centering
+	\caption{Description textuelle du cas d'utilisation - Rechercher un prestataire}
+	\label{tab:uc_rechercherprestataire}
+	\begin{tabular}{|p{3.5cm}|p{10cm}|}
+		\hline
+		\textbf{Nom du cas} & Rechercher un prestataire \\
+		\hline
+		\textbf{Acteurs} & Future mariée, Visiteur \\
+		\hline
+		\textbf{Objectif} & Trouver rapidement un prestataire correspondant aux critères de recherche \\
+		\hline
+		\textbf{Préconditions} & Aucune (consultation publique) \\
+		\hline
+		\textbf{Postconditions} & La liste des prestataires affiche les résultats filtrés selon les critères \\
+		\hline
+		\textbf{Scénario nominal} &
+		\begin{compactenum}
+			\item Accès à la section annuaire des prestataires.
+			\item Affichage des catégories de prestataires.
+			\item Saisie d'un mot-clé dans la barre de recherche (nom ou catégorie).
+			\item Application des filtres (gouvernorat, budget, services).
+			\item Mise à jour dynamique des résultats affichés.
+			\item Consultation des prestataires sous forme de cartes avec pagination.
+		\end{compactenum} \\
+		\hline
+		\textbf{Scénario d'exception} &
+		\begin{compactitem}
+			\item Si aucun prestataire ne correspond aux critères de recherche, le système affiche le message "Aucun prestataire trouvé" et le scénario reprend à l'étape 3.
+			\item Si l'utilisateur applique des filtres sans résultat, le système propose une option "Réinitialiser les filtres" et le scénario reprend à l'étape 2.
+		\end{compactitem} \\
+		\hline
+	\end{tabular}
+\end{table}
+\subsubsection{Cas d'utilisation 2 : Réserver un pack}
+\begin{table}[H]
+	\centering
+	\caption{Description textuelle du cas d'utilisation - Réserver un pack}
+	\label{tab:uc_reserverpack}
+	\begin{tabular}{|p{3.5cm}|p{10cm}|}
+		\hline
+		\textbf{Nom du cas} & Réserver un pack \\
+		\hline
+		\textbf{Acteurs} & Future mariée, Prestataire (secondaire) \\
+		\hline
+		\textbf{Objectif} & Réserver un pack de prestation pour une date spécifique et payer une avance \\
+		\hline
+		\textbf{Préconditions} & La future mariée est connectée et a consulté la fiche d'un prestataire \\
+		\hline
+		\textbf{Postconditions} & Réservation créée avec statut "en attente", date bloquée, avance calculée \\
+		\hline
+		\textbf{Scénario nominal} &
+		\begin{compactenum}
+			\item Accès à la fiche détaillée d'un prestataire.
+			\item Cliquer sur le bouton "choisir ce pack".
+			\item Sélection d'un pack parmi ceux proposés.
+			\item Affichage du calendrier des disponibilités.
+			\item Choix d'une date disponible.
+			\item Saisie des informations complémentaires (nombre d'invités, notes).
+			\item Confirmation de la réservation.
+			\item Calcul automatique de l'avance à payer.
+			\item Paiement de l'avance (optionnel).
+		\end{compactenum} \\
+		\hline
+		\textbf{Scénario d'exception} &
+		\begin{compactitem}
+			\item Si la future mariée sélectionne une date déjà réservée, le système affiche le message "Date non disponible" et le scénario reprend à l'étape 4.
+			\item Si la future mariée sélectionne une date passée, le système affiche le message "Veuillez sélectionner une date ultérieure" et le scénario reprend à l'étape 4.
+			\item Si la future mariée ne remplit pas tous les champs obligatoires, le système affiche un message d'erreur et le scénario reprend à l'étape 5.
+			\item Si le paiement échoue, le système affiche un message d'erreur et la réservation n'est pas confirmée, le scénario reprend à l'étape 8.
+		\end{compactitem} \\
+		\hline
+	\end{tabular}
+\end{table}
+\clearpage
+\subsubsection{Cas d'utilisation 3 : Communiquer en temps réel (messagerie)}
+\begin{longtable}{|p{3.5cm}|p{10cm}|}
+	\caption{Description textuelle du cas d'utilisation - Communiquer en temps réel (messagerie)}
+	\label{tab:uc_messagerietempsreel}\\
+	\hline
+	\textbf{Nom du cas} & Communiquer en temps réel (messagerie) \\
+	\hline
+	\textbf{Acteurs} & Future mariée (initiateur), Prestataire (récepteur et répondant) \\
+	\hline
+	\textbf{Objectif} & Échanger des messages en temps réel et gérer les derniers messages \\
+	\hline
+	\textbf{Préconditions} & L'utilisateur est authentifié \\
+	\hline
+	\textbf{Postconditions} & Messages envoyés, reçus, modifiés ou supprimés avec accusé de lecture \\
+	\hline
+	\textbf{Scénario nominal} &
+	\begin{compactenum}
+		\item La future mariée accède à la section messages.
+		\item La future mariée sélectionne un prestataire et crée une nouvelle conversation.
+		\item La future mariée envoie un premier message texte ou image.
+		\item Le prestataire reçoit une notification (push ou email) et accède à la section messages.
+		\item Le prestataire consulte l'historique complet des messages dans la conversation.
+		\item Le prestataire peut répondre aux messages reçus.
+		\item La future mariée reçoit à son tour une notification et retrouve la conversation dans sa section messages avec l'historique mis à jour.
+		\item Réception en temps réel par le destinataire (WebSocket).
+		\item Affichage des accusés de lecture.
+		\item L'expéditeur (future mariée ou prestataire) peut modifier son dernier message (délai de 5 minutes).
+		\item L'expéditeur peut supprimer son dernier message (délai de 5 minutes).
+	\end{compactenum} \\
+	\hline
+	\textbf{Scénario d'exception} &
+	\begin{compactitem}
+		\item Si la future mariée ou le prestataire tente de modifier un message après 5 minutes, le système affiche le message "Délai dépassé, vous ne pouvez plus modifier ce message" et le scénario reprend à l'étape 4.
+		\item Si la future mariée ou le prestataire tente de supprimer un message après 5 minutes, le système affiche le message "Délai dépassé, vous ne pouvez plus supprimer ce message" et le scénario reprend à l'étape 4.
+		\item Si la connexion WebSocket est perdue, le système tente une reconnexion automatique et affiche un message "Reconnexion en cours...".
+		\item Si un prestataire tente d'initier une conversation avec une future mariée, le système ne permet pas cette action (seule la mariée peut initier).
+	\end{compactitem} \\
+	\hline
+\end{longtable}
+\section{Conception}
+\subsection{Diagramme de classes}
+\vspace*{-1.2cm}
+\begin{landscape}
+	\begin{figure}[!h]
+		\centering
+		\includegraphics[
+		width=1.9\linewidth,
+		height=1.1\textheight,
+		keepaspectratio
+		]{images/diagrammessprint2/dc_sprint2.png}
+		\captionsetup{font=small, skip=2pt}
+		\caption{Diagramme de classes du deuxième sprint}
+		\label{fig:diagclasse-globalsprint2}
+	\end{figure}
+\end{landscape}
+\subsection{Diagramme de séquence}
+Afin de mieux comprendre la communication entre l’utilisateur et le système, nous avons utilisé 
+les diagrammes de séquences qui sont présentés en ce qui suit. 
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.95\textwidth]{images/diagrammessprint2/ds_rechercherprestataire.png}
+	\caption{Diagramme de séquence - Rechercher un prestataire}
+	\label{fig:sequence_listeprestataires}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1.0\textwidth]{images/diagrammessprint2/diag_séquence_réservationpack.png}
+	\caption{Diagramme de séquence - Réservation de pack}
+	\label{fig:sequence_réservation de pack}
+\end{figure}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\textwidth]{images/diagrammessprint2/messagerie.png}
+	\caption{Diagramme de séquence - Messagerie (Chat)}
+	\label{fig:sequence_Messagerie (Chat)}
+\end{figure}
+\section{Réalisation}
+\subsection{Interfaces liste des prestataires et recherche}
+La figure~\ref{fig:profil-listeprestatairesetrecherche} illustre les interfaces de navigation et de recherche des prestataires. Depuis l'onglet \textit{Prestataires}, le visiteur sélectionne une catégorie et accède à la liste des prestataires correspondants, présentés sous forme de cartes affichant les images de couverture, le nom, la localisation et le prix minimum d'un pack. Un filtre par gouvernorat et un bouton d'ajout aux favoris sont également disponibles.La troisième interface permet une recherche avancée par budget et par services proposés.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint2/interface_prestataire2.jpg}
+		\caption{Interface liste des catégories des prestataires}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint2/ListePrestataire.jpg}
+		\caption{Interface liste des prestataires par catégorie}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint2/FiltrePrestataire.jpg}
+		\caption{Interface recherche d'un prestataire}
+	\end{subfigure}
+	\caption{Interfaces liste des prestataires et recherche}
+	\label{fig:profil-listeprestatairesetrecherche}
+\end{figure}
+\subsection{Interfaces détails d'un prestataire}
+La figure~\ref{fig:detailsprestataire} présente les interfaces de détails d'un prestataire. En haut de la page, quatre images de couverture sont affichées accompagnées d'un bouton \textit{Voir album} permettant de consulter la galerie complète ajoutée par le prestataire. Un bouton \textit{Envoyer un message} est également affiché, visible uniquement pour les futures mariées connectées, afin d'initier une conversation directe avec le prestataire. La section \textit{Bio} regroupe les informations du prestataire : logo, numéro de téléphone, adresse e-mail, localisation et liens vers les réseaux sociaux.
+Plus bas, les services proposés sont listés avec leurs tarifs, suivis des packs disponibles présentant pour chacun le nom, la description, le prix et les services inclus. Enfin, une section \textit{Avis} permet à la future mariée de déposer un commentaire et d'attribuer une note au prestataire.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint2/DetailsPrestataire.jpg}
+		\caption{Interface détails d'un prestataire}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint2/interface_prestataire6.jpg}
+		\caption{suite interface détails d'un prestataire}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint2/interface_prestataire8.jpg}
+		\caption{suite interface détails d'un prestataire}
+	\end{subfigure}
+	\caption{Interfaces détails d'un prestataire}
+	\label{fig:detailsprestataire}
+\end{figure}
+\subsection{Interfaces réservation de pack côté mariée}
+La figure~\ref{fig:réservation_pack} illustre le parcours de réservation d'un pack par la future mariée.
+Lorsqu'elle clique sur le bouton \textit{Choisir ce pack} depuis la page détails du prestataire, elle est redirigée vers l'interface de réservation affichant le nom du pack et son prix, ainsi qu'un calendrier interactif accompagné d'une légende distinguant les dates fermées par le prestataire (congés, vacances, etc.) des dates disponibles marquées en vert.
+La future mariée renseigne également le nombre d'invités et peut ajouter une note
+optionnelle pour préciser ses remarques ou préférences.
+En cliquant sur \textit{Confirmer la réservation}, une alerte s'affiche lui proposant de payer une avance dont le montant est calculé automatiquement sur la base du pourcentage défini par le prestataire, ou de reporter le paiement en cliquant sur \textit{Plus tard}.
+Si elle choisit de payer immédiatement, elle sélectionne sa méthode de paiement
+et confirme en cliquant sur \textit{Payer l'avance}.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint2/ReservationPack.jpg}
+		\caption{Interface réservation de pack côté mariée}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint2/Suite-réservation.jpg}
+		\caption{Interface suite réservation de pack}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint2/PaiementPack.jpg}
+		\caption{Interface paiement d'un pack}
+	\end{subfigure}
+	\caption{Interfaces réservation de pack}
+	\label{fig:réservation_pack}
+\end{figure}
+\subsection{Interfaces gestion réservation}
+La figure~\ref{fig:Interfaces_gestion_réservation} présente les interfaces de gestion des réservations côté prestataire.
+La première interface liste l'ensemble des réservations de packs reçues ; pour chaque réservation, le prestataire peut confirmer ou décliner la demande.
+En cliquant sur une carte de réservation, il accède à l'interface de détails affichant les informations suivantes : la date de réservation, les informations du client (nom complet, adresse, date de mariage, nombre d'invités) ainsi que ses coordonnées (numéro de téléphone, email et WhatsApp), les notes laissées par la cliente, les détails financiers (prix total du pack, montant de l'avance et statut du paiement), et l'historique complet des statuts de la réservation.
+La troisième interface est dédiée à la gestion des disponibilités : le prestataire peut marquer une date ou une plage de dates comme indisponibles en précisant une raison (congé, vacances, etc.), consulter les dates verrouillées existantes et les supprimer si nécessaire.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint2/GestionReservation3.jpg}
+		\caption{Interface gestion d'une réservation}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint2/DetailsReservation.jpg}
+		\caption{Interface détails d'une réservation de pack}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint2/GestionDisponibilités.jpg}
+		\caption{Interface gestion du disponibilités}
+	\end{subfigure}
+	\caption{Interfaces gestion réservation}
+	\label{fig:Interfaces_gestion_réservation}
+\end{figure}
+
+\subsection{Interfaces messagerie}
+La figure~\ref{fig:messagerie} présente les interfaces de messagerie de l'application. La première interface affiche la liste des conversations de la future mariée, regroupant l'ensemble des prestataires avec lesquels elle a échangé des messages ; le prestataire dispose d'une interface similaire listant toutes les futures mariées qui lui ont écrit, avec un design adapté à chaque profil. En cliquant sur une conversation, l'interface de messagerie s'ouvre et permet d'envoyer des messages textuels ou des images, de visualiser l'accusé de lecture, de copier un message, ainsi que de modifier ou supprimer le dernier message envoyé dans un délai maximum de 5 minutes.
+Les messages sont regroupés par date afin de faciliter la navigation dans l'historique des échanges. La troisième interface illustre l'aperçu de la conversation côté prestataire, offrant les mêmes fonctionnalités que la vue future mariée.
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint2/MessagesMariee.jpg}
+		\caption{Interface des messages du future mariée}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint2/ConversationMariee.jpg}
+		\caption{interface du conversation du future mariée}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.3\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{images/Realisation/Sprint2/MessagesPrestataire.jpg}
+		\caption{interface du conversation du prestataire}
+	\end{subfigure}
+	\caption{Interfaces messagerie}
+	\label{fig:messagerie}
+\end{figure}
+\section{Test et validation}
+Au cours du deuxième sprint de notre projet, nous avons effectué une série de tests rigoureux 
+pour valider les nouvelles fonctionnalités développées et les améliorations apportées.
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+Le Sprint 2 a permis de développer les fonctionnalités essentielles de l'annuaire et de la recherche des prestataires. Ces fonctionnalités constituent un élément central de la plateforme, car elles permettent à la future mariée de découvrir, filtrer et sélectionner les professionnels adaptés à ses besoins.
+Le Sprint 3 poursuit cette dynamique en intégrant les aspects communautaires, organisationnels et financiers de la plateforme. Il se concentre sur la gestion communautaire via un forum interactif, la gestion structurée des préparatifs par catégorie, ainsi que le suivi détaillé des achats et du budget. Cette phase enrichit l'expérience utilisateur en offrant une vision complète et centralisée de la planification du mariage.
+%\markboth{Chapitre 5 : Sprint 2 : Annuaire, recherche, réservation et messagerie}{}
+%\clearpage

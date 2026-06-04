@@ -1,0 +1,94 @@
+\begin{titlepage}
+	\thispagestyle{empty}
+	\newfontfamily\arabicfont[Script=Arabic]{Times New Roman}
+	
+	% Commande pour le texte arabe avec direction RTL
+	\newcommand{\artext}[1]{%
+		\begin{flushright}
+			\arabicfont
+			\pagedir TRT \bodydir TRT \pardir TRT \textdir TRT
+			#1%
+		\end{flushright}
+	}
+	
+	\begin{tikzpicture}[remember picture,overlay]
+		\draw[line width=0.8pt, black]
+		($(current page.north west)+(1cm,-1cm)$) rectangle
+		($(current page.south east)+(-1cm,1cm)$);
+	\end{tikzpicture}
+	
+	\begin{center}
+		
+		% Bloc logo + texte officiel
+		\begin{minipage}{0.25\textwidth}
+			\includegraphics[width=\textwidth]{images/logo iset.png}
+		\end{minipage}%
+		\hfill
+		\begin{minipage}{0.7\textwidth}
+			\raggedright
+			\small
+			\textbf{République Tunisienne} \\[0.01cm]
+			\textbf{Ministère de l'Enseignement Supérieur et de la Recherche Scientifique} \\[0.01cm]
+			\textbf{Direction Générale des Études Technologiques} \\[0.01cm]
+			\textbf{Institut Supérieur des Études Technologiques de Sfax} \\[0.01cm]
+			\textbf{Département : Technologies de l'Informatique}
+		\end{minipage}
+		
+		\vspace{0.8cm}
+		
+		% Organisme d'accueil
+		{\large \textbf{Organisme d'accueil : Société Business Factory}\par}
+		\vspace{0.8cm}
+		
+		% Titre
+		\fbox{%
+			\parbox{0.99\textwidth}{%
+				\centering
+				\vspace{0.1cm}
+				\normalsize \textbf{\textit{Conception et réalisation d'une application mobile pour la plateforme Jhezi.tn}}%
+				\vspace{0.1cm}
+			}%
+		}
+		
+		\vspace{0.4cm}
+		
+		% Résumés
+		\fbox{%
+		% Résumés - IMAGE AGRANDIE
+		\begin{minipage}{0.99\textwidth}
+			\centering
+			\includegraphics[width=0.99\textwidth]{images/resume.png}
+		\end{minipage}
+		}
+		
+		\vspace{0.4cm}
+		
+		% Informations - deux colonnes alignées horizontalement
+		\noindent
+		\hspace{0.04\textwidth}
+		\begin{minipage}[t]{0.45\textwidth}
+			\fbox{%
+				\begin{minipage}[t][][t]{0.95\textwidth}
+					\small
+					\textbf{RÉALISÉ PAR :} \\[0.2cm]
+					Nom et prénom : BEN OTHMEN Nour el houda \\[0.1cm]
+					Groupe : 2MPDSIR-GLNT1
+				\end{minipage}%
+			}
+		\end{minipage}%
+		\hfill
+		\begin{minipage}[t]{0.35\textwidth}
+			\fbox{%
+				\begin{minipage}[t][][t]{0.99\textwidth}
+					\small
+					\textbf{STRUCTURE D'ACCUEIL :}\\[0.2cm]
+					« Société Business Factory »\\[0.1cm]
+					Adresse : Kalaat Andalous 2022 Ariana \\[0.1cm]
+					Tél : 95645100 \\[0.1cm]
+					e-mail : contact@businessfactory.tn
+				\end{minipage}%
+			}
+		\end{minipage}
+		
+	\end{center}
+\end{titlepage}

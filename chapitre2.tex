@@ -1,0 +1,290 @@
+% !TeX root = ../main.tex
+% Fichier : chapitre2.tex
+% Chapitre 2 - Analyse et spécification (version sans design TikZ)
+
+% On utilise la commande \chapter normale → elle affiche automatiquement "Chapitre 1"
+\typeout{=== DEBUT DE FICHIER : CHAPTER = \thechapter ===}
+
+\chapter{Analyse et spécification des besoins}
+
+% ------------------------------
+% Contenu du chapitre
+% ------------------------------
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Le processus d’analyse des besoins permet d’identifier les améliorations nécessaires pour optimiser les processus de l’équipe. C’est également une étape fondamentale du vie de développement d’une solution, permettant de construire une vision claire du produit, d’identifier les utilisateurs ainsi que les fonctionnalités principales afin d’établir le backlog initial.
+
+Ce chapitre débutera par la définition des acteurs et l’identification des cas d’utilisation, suivis de la spécification des besoins fonctionnels et non fonctionnels, ainsi que de l’élaboration du backlog produit. Enfin, la dernière section portera sur la structuration en sprints et la planification.
+
+\section{Spécification des besoins}
+
+\subsection{Définition des acteurs}
+
+Un acteur est une entité externe qui interagit avec le système et qui peut intervenir dans différents rôles selon les fonctionnalités utilisées.
+
+Notre application comprend principalement trois types d’acteurs :
+
+\begin{itemize}[label={\tiny$\blacksquare$}]
+	\item \textbf{Future mariée :} elle représente l’utilisatrice principale de l’application. Elle consulte les prestataires, organise ses préparatifs, suit son budget et exploite les différentes fonctionnalités proposées.
+	
+	\item \textbf{Visiteur :} il s’agit d’une personne qui navigue sur l’application mobile sans disposer nécessairement d’un compte, afin de découvrir les services et les contenus disponibles.
+	
+	\item \textbf{Prestataire :} il désigne le professionnel qui présente ses services sur la plateforme et gère son profil.
+\end{itemize}
+
+\subsection{Besoins fonctionnels}
+
+Les besoins fonctionnels représentent les fonctionnalités attendues par les utilisateurs. Ils décrivent les services que le système doit fournir pour répondre aux exigences et aux attentes.
+
+Le système doit permettre :
+
+\begin{itemize}[label={\scriptsize$\blacksquare$}]
+	\item \textbf{Au visiteur :}
+	\begin{itemize}[label=\textbullet]
+		\item De s'inscrire selon rôle.
+		\item De consulter l'application.
+		\item De rechercher des prestataires ou des préparatifs de mariage.
+		\item De consulter les fiches des prestataires.
+		\item De parcourir la boutique en ligne.
+	\end{itemize}
+	
+	\item \textbf{À la future mariée :}
+	\begin{itemize}[label=\textbullet]
+		\item De se connecter.
+		\item De gérer son profil.
+		\item De rechercher et consulter les prestataires.
+		\item D'ajouter des prestataires ou des produits aux favoris.
+		\item De consulter la boutique en ligne et de passer commande.
+		\item De gérer ses achats et son budget.
+		\item De participer au forum communautaire.
+		\item D'utiliser le programme de parrainage.
+		\item De recevoir des notifications.
+		\item De bénéficier de suggestions intelligentes.
+		\item D'accéder au statut VIP.
+		\item De réserver un pack.
+		\item De suivre ses commandes et réservations.
+		\item De communiquer en temps réel avec un prestataire.
+	\end{itemize}
+	
+	\item \textbf{Au prestataire de service :}
+	\begin{itemize}[label=\textbullet]
+		\item De se connecter.
+		\item De gérer sa biographie et ses informations commerciales.
+		\item De gérer ses services proposés et ses packs.
+		\item De publier des images dans sa galerie.
+		\item De gérer les réservations et ses disponibilités.
+		\item De recevoir des notifications.
+		\item De répondre aux messages d'une future mariée en temps réel.
+	\end{itemize}
+\end{itemize}
+\subsection{Besoins non fonctionnels}
+
+Les exigences non fonctionnelles définissent les critères de performance et les contraintes du système :
+
+\begin{itemize}[label={\scriptsize$\blacksquare$}]
+	\item \textbf{Compatibilité multiplateforme (iOS + Android) :} L’application doit fonctionner sur les principaux systèmes d’exploitation mobiles afin de toucher un large public.
+	\item \textbf{Performance et temps de réponse rapide :} Le système doit offrir un temps de réponse court pour garantir une utilisation fluide et agréable.
+	\item \textbf{Ergonomie et UX mobile intuitive :} L’interface doit être simple, claire et facile à utiliser pour améliorer l’expérience utilisateur.
+	\item \textbf{Sécurité :} L’application doit protéger les données des utilisateurs et garantir un accès fiable et sécurisé aux différentes fonctionnalités.
+	\item \textbf{Maintenance et évolutivité :} Le système doit être facilement maintenable et pouvoir évoluer pour intégrer de nouvelles fonctionnalités.
+	\item \textbf{Notifications push :} Les notifications doivent être fiables et parvenir aux utilisateurs au bon moment.
+\end{itemize}
+
+\section{Méthodologie et approche adoptées}
+Dans cette partie, nous présentons le langage de modélisation UML ainsi que la méthodologie de développement adoptée pour notre projet.
+\subsection{Méthodologie de conception}
+Afin de modéliser et concevoir notre projet, nous avons choisi UML, un langage de modélisation standardisé permettant de représenter un système de manière graphique, sans dépendre d’un langage de programmation particulier. Grâce à ses différents diagrammes, UML facilite la compréhension, l’analyse et la conception des systèmes complexes.
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.3\textwidth]{images/uml_logo.png}
+	\caption{Logo UML}
+	\label{fig:uml}
+\end{figure}
+
+\FloatBarrier
+\subsection{Choix de la méthodologie de développement}
+Le choix de la méthodologie dépend de la nature et de l’envergure du projet. Pour ce projet, nous avons opté pour une approche agile, plus particulièrement la méthode Scrum, en raison de sa flexibilité et de sa capacité à s’adapter aux évolutions des besoins. 
+\subsubsection{L'approche Agile}
+L'approche agile repose sur un ensemble de valeurs et de principes définis par le Manifeste Agile (2001). Elle favorise la collaboration, l'adaptation continue et la livraison progressive de valeur, permettant ainsi de répondre efficacement aux besoins changeants du client.
+\subsubsection{La méthode Scrum}
+Scrum est une méthode agile de gestion de projet particulièrement adaptée au développement logiciel. Elle repose sur des itérations courtes appelées sprints et sur une collaboration étroite entre le Product Owner, le Scrum Master et l’équipe de développement. 
+
+\subsection{Les valeurs fondamentales de Scrum}
+Scrum repose sur trois piliers essentiels :
+\begin{itemize}[label={\tiny$\blacksquare$}]
+	\item \textbf{Transparence :} les informations du projet doivent être visibles et partagées par tous les acteurs.
+	\item \textbf{Inspection :} l’avancement du travail doit être régulièrement vérifié afin d’identifier les écarts éventuels.
+	\item \textbf{Adaptation :} en cas d’écart, des ajustements doivent être apportés pour atteindre les objectifs fixés.
+\end{itemize}
+La figure~\ref{fig:cycledeviemethodescrum} présente le cycle de vie de la méthode Scrum 
+et illustre les différentes étapes qu'un sprint traverse, de la définition du Product Backlog jusqu'à la livraison du produit et la rétrospective.
+
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.70\textwidth]{images/scrum.jpg}
+		\caption{Cycle de vie de la méthode SCRUM}
+		\label{fig:cycledeviemethodescrum}
+	\end{figure}
+	
+\subsubsection{Le SPRINT}
+Un sprint est une période de travail limitée dans le temps, généralement de deux à quatre semaines, au cours de laquelle l’équipe de développement réalise un ensemble de fonctionnalités pouvant être livrées à la fin de l’itération. La durée du sprint reste constante tout au long du projet.
+\subsubsection{Planification d’un projet par Scrum}
+
+Nous décrivons ci-dessous les étapes du processus dans l’ordre chronologique :
+
+\begin{itemize}[label={\tiny$\blacksquare$}]
+	\item \textbf{Préparation :} avant le début du sprint, le Product Owner priorise le Product Backlog selon la valeur métier de chaque fonctionnalité.
+	\item \textbf{Planification du sprint :} le Product Owner et l’équipe de développement définissent ensemble les objectifs du sprint et les fonctionnalités à réaliser.
+	\item \textbf{Revue du sprint :} à la fin du sprint, l’équipe présente les fonctionnalités développées aux parties prenantes.
+	\item \textbf{Rétrospective du sprint :} l’équipe analyse le déroulement du sprint afin d’identifier les améliorations possibles.
+	\item \textbf{Scrum quotidien :} il s’agit d’une réunion courte de synchronisation pendant laquelle chaque membre répond à trois questions : ce qui a été fait hier, ce qui sera fait aujourd’hui et les obstacles rencontrés.
+\end{itemize}
+
+\subsubsection{Équipes et rôles}
+La méthodologie Scrum repose sur trois rôles principaux :
+\begin{itemize}[label={\tiny$\blacksquare$}]
+	\item \textbf{Product Owner :} il représente les besoins métier et veille à la bonne priorisation des fonctionnalités.
+	\item \textbf{Scrum Master :} il accompagne l'équipe dans l'application correcte de la méthode Scrum.
+	\item \textbf{Équipe de développement :} elle réalise les fonctionnalités prévues pendant le sprint et s'organise de manière autonome.
+\end{itemize}
+
+Les rôles Scrum sont complémentaires et leur collaboration est essentielle au succès du projet.
+Dans le contexte de ce projet, M. DHIB Hassan sera à la fois le Product Owner et le Scrum Master et moi (BEN OTHMEN Nour ElHouda) le membre de l'équipe de développement.
+
+La figure~\ref{fig:equipe_role_scrum} illustre la répartition des rôles au sein d'une équipe Scrum.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.50\textwidth]{images/equipes_scrum.png}
+	\caption{Équipes et rôles Scrum}
+	\label{fig:equipe_role_scrum}
+\end{figure}
+
+\subsection{Backlog du produit}
+
+Le backlog produit est une liste ordonnée de fonctionnalités à accomplir. Le Product Owner priorise ces éléments pour définir l'ordre de réalisation.
+
+{\small
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.2}
+	
+	\begin{longtable}{|p{1.4cm}|p{11.2cm}|p{2cm}|}
+		\caption{Backlog du produit} \\
+		\hline
+		\textbf{Priorité} & \textbf{Histoire utilisateur} & \textbf{Complexité} \\
+		\hline
+		\endfirsthead
+		
+		\hline
+		\textbf{Priorité} & \textbf{Histoire utilisateur} & \textbf{Complexité} \\
+		\hline
+		\endhead
+		
+		1 & En tant que visiteur, je veux m'inscrire et me connecter à l'application afin de pouvoir accéder à mes services personnalisés. & Élevée \\
+		\hline
+		2 & En tant que prestataire, je veux choisir mon domaine d'activité et gérer mon profil (photos, informations, services, offres) afin de présenter mon activité. & Élevée \\
+		\hline
+		3 & En tant que future mariée, je veux consulter la liste des prestataires par catégorie afin de trouver les professionnels dont j'ai besoin pour mon mariage. & Moyenne \\
+		\hline
+		4 & En tant que future mariée, je veux rechercher des prestataires par localisation et prix afin de trouver des options adaptées à mon budget et à mon lieu. & Moyenne \\
+		\hline
+		5 & En tant que future mariée, je veux voir la fiche détaillée d'un prestataire afin de connaître ses services, packs, tarifs et avis. & Élevée \\
+		\hline
+		6 & En tant que future mariée, je veux réserver un pack à une date et une heure précises et payer une avance afin de garantir la prestation pour mon mariage. & Élevée \\
+		\hline
+		7 & En tant que future mariée, je veux communiquer en temps réel avec un prestataire via une messagerie instantanée (texte et images) afin de discuter des détails de ma réservation. & Élevée \\
+		\hline
+		8 & En tant que prestataire, je veux répondre en temps réel à une future mariée via une messagerie instantanée (texte et images). & Élevée \\
+		\hline
+		9 & En tant que future mariée ou prestataire, je veux recevoir une notification push pour les nouveaux messages afin de ne rien manquer des échanges. & Moyenne \\
+		\hline
+		10 & En tant que future mariée, je veux parcourir le catalogue de produits afin de voir les articles disponibles à l'achat. & Moyenne \\
+		\hline
+		11 & En tant que future mariée, je veux ajouter des produits au panier et passer commande afin d'acheter des articles pour mon mariage. & Élevée \\
+		\hline
+		12 & En tant que future mariée, je veux suivre l'état de mes commandes afin de connaitre l'état de ma livraison. & Moyenne \\
+		\hline
+		13 & En tant que future mariée, je veux participer au forum communautaire afin d'échanger avec d'autres futures mariées. & Moyenne \\
+		\hline
+		14 & En tant que future mariée, je veux utiliser le programme de parrainage afin de gagner des points en invitant des amies. & Moyenne \\
+		\hline
+		15 & En tant que future mariée, je veux suivre mes achats et mon budget afin de gérer mes dépenses pour le mariage. & Moyenne \\
+		\hline
+		16 & En tant que future mariée, je veux recevoir des suggestions intelligentes afin de compléter mes préparatifs plus facilement. & Élevée \\
+		\hline
+		17 & En tant que future mariée, je veux atteindre le statut VIP afin de bénéficier d'avantages exclusifs. & Moyenne \\
+		\hline
+		18 & En tant que visiteur, je veux installer l'application à partir du Play Store / App Store. & Élevée \\
+		\hline
+		
+	\end{longtable}
+}
+\section{Planification des sprints}
+
+\renewcommand{\arraystretch}{1.2}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}p{5.5cm}|p{1.6cm}|p{1.8cm}|p{1.8cm}|}
+	\caption{Planification des sprints} \\
+	\hline
+	\textbf{Sprint} & \textbf{Histoire utilisateur} & \textbf{Priorité} & \textbf{Date début} & \textbf{Date fin} \\
+	\hline
+	\endfirsthead
+	
+	\hline
+	\textbf{Sprint} & \textbf{Histoire utilisateur} & \textbf{Priorité} & \textbf{Date début} & \textbf{Date fin} \\
+	\hline
+	\endhead
+	
+	Sprint 1 : Mise en place du système d’authentification et gestion des profils &
+	\begin{itemize}[leftmargin=*, nosep]
+		\item En tant visiteur, je veux m'inscrire, me connecter et gérer mon profil.
+		\item En tant que mariée, je veux modifier mes informations personnelles, ma date de mariage et mon adresse.
+		\item En tant que prestataire, je veux gérer mes services, mes packs, ma biographie, ma galerie et mes offres.
+	\end{itemize}
+	& 1 & 26/01/2026 & 14/02/2026 \\
+	\hline
+	
+	Sprint 2 : Gestion des prestataires, recherche, réservation et messagerie &
+	\begin{itemize}[leftmargin=*, nosep]
+		\item En tant que future mariée, je veux consulter les prestataires par catégorie.
+		\item En tant que future mariée, je veux filtrer les prestataires par gouvernorat, budget et services.
+		\item En tant que future mariée, je veux visualiser les fiches détaillées.
+		\item En tant que future mariée, je veux réserver un pack et ajouter mes prestataires préférés aux favoris.
+		\item En tant que mariée, je veux communiquer avec un prestataire en temps réel par messagerie texte et images.
+	\end{itemize}
+	& 2 & 16/02/2026 & 07/03/2026 \\
+	\hline
+	
+	Sprint 3 : Gestion communautaire, préparatifs et suivi budgétaire &
+	\begin{itemize}[leftmargin=*, nosep]
+		\item En tant que mariée, je veux participer au forum.
+		\item En tant que future mariée, je veux suivre mes préparatifs par catégorie.
+		\item En tant que future mariée, je veux gérer mes achats.
+		\item En tant que future mariée, je veux suivre mon budget avec des graphiques.
+	\end{itemize}
+	& 3 & 09/03/2026 & 28/03/2026 \\
+	\hline
+	
+	Sprint 4 : E-commerce et recommandations de produits &
+	\begin{itemize}[leftmargin=*, nosep]
+		\item En tant que future mariée, je veux acheter des produits en ligne.
+		\item En tant que future mariée, je veux recevoir des suggestions de produits non encore achetés.
+	\end{itemize}
+	& 4 & 30/03/2026 & 18/04/2026 \\
+	\hline
+	
+	Sprint 5 : Fidélisation, notifications et déploiement de l’application &
+	\begin{itemize}[leftmargin=*, nosep]
+		\item En tant que future mariée, je veux inviter des amies via mon lien de parrainage.
+		\item En tant que future mariée, je veux bénéficier du statut VIP.
+		\item En tant que future mariée, je veux recevoir des notifications sur les activités et rappels.
+		\item Tâche technique : déploiement sur Google Play et mise en production.
+	\end{itemize}
+	& 5 & 20/04/2026 & 16/05/2026 \\
+	\hline
+\end{longtable}
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+Ce chapitre a exposé une étape essentielle pour l'analyse et la conception de notre application. Les besoins fonctionnels et non fonctionnels ont été identifiés et expliqués en détail. Nous avons également justifié l'adoption de la méthode Scrum, puis présenté le backlog du produit en précisant les différentes fonctionnalités qui le composent. Enfin, nous avons établi le 
+calendrier de travail sous forme de sprints. Dans le chapitre suivant, nous aborderons les différentes technologies utilisées dans le cadre de ce projet.

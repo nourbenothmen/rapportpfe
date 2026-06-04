@@ -1,0 +1,279 @@
+% !TeX root = ../main.tex
+% Fichier : chapitre3.tex
+% Chapitre 3 - Architecture logicielle et Framework de développement
+\typeout{=== DEBUT DE FICHIER : CHAPTER = \thechapter ===}
+
+\chapter{Architecture logicielle et Framework de développement}
+
+% ------------------------------
+% Contenu du chapitre
+% ------------------------------
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Dans ce chapitre nous présentons l’environnement logiciel qui a permis de réaliser notre système pour comprendre l’architecture logicielle et la mise en œuvre de cette dernière à travers les Framework de développement.
+\section{Présentation des outils de développement}
+Dans cette partie, nous exposons l'environnement matériel et logiciel utilisés pour la création de notre application.
+
+\subsection{Environnement matériel}
+
+Le développement de ce projet a été réalisé sur une machine portable dont les caractéristiques techniques sont présentées dans le tableau ci-dessous :
+
+\begin{table}[htbp]
+	\centering
+	\caption{Caractéristiques machine de développement}
+	\label{tab:environnement-materiel}
+	\renewcommand{\arraystretch}{1.3} % hauteur des lignes
+	\setlength{\tabcolsep}{12pt} % espace entre colonnes
+	\begin{tabular}{|l|l|}
+		\hline
+		\textbf{Caractéristiques} & \textbf{Valeurs} \\
+		\hline
+		Marque & ASUS VIVOBOOK \\
+		\hline
+		Processeur & AMD Ryzen 7 4800H 2.90 GHz \\
+		\hline
+		RAM & 8 GO \\
+		\hline
+		Système d'exploitation & Windows 11 Famille \\
+		\hline
+	\end{tabular}
+\end{table}
+\subsection{Environnement logiciel}
+La réalisation de l'application JHEZI a nécessité l'utilisation d'un ensemble d'outils, de frameworks et de technologies. Cette section présente les principaux composants de l'environnement de développement, organisés par catégories.
+\subsubsection{Éditeur de code}
+Pour le développement du code source, nous avons utilisé l'éditeur suivant :
+\begin{longtable}{|>{\centering\arraybackslash}m{2.5cm}|>{\raggedright\arraybackslash}m{3cm}|m{8.5cm}|}
+	\caption{Éditeur de code utilisé} \\
+	\hline
+	\textbf{Logo} & \textbf{Outil} & \textbf{Description} \\
+	\hline
+	\endfirsthead
+	
+	\multicolumn{3}{c}{\textbf{\footnotesize Suite du tableau précédent}} \\
+	\hline
+	\textbf{Logo} & \textbf{Outil} & \textbf{Description} \\
+	\hline
+	\endhead
+	
+	\hline
+	\multicolumn{3}{r}{\footnotesize \textit{Suite à la page suivante...}} \\
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	
+	\includegraphics[width=2cm]{images/EnvLogiciel/VSC.png} & Visual Studio Code & Éditeur de code source multiplateforme supportant Java, JavaScript, Go, Node.js, C++. \\
+	\hline
+\end{longtable}
+
+\subsubsection{Outils de conception}
+Les outils de conception suivants ont été utilisés pour la modélisation et la conception des diagrammes UML.
+
+\begin{longtable}{|>{\centering\arraybackslash}m{2.5cm}|>{\raggedright\arraybackslash}m{3cm}|m{8.5cm}|}
+	\caption{Outils de conception utilisés} \\
+	\hline
+	\textbf{Logo} & \textbf{Outil} & \textbf{Description} \\
+	\hline
+	\endfirsthead
+	
+	\multicolumn{3}{c}{\textbf{\footnotesize Suite du tableau des outils de conception}} \\
+	\hline
+	\textbf{Logo} & \textbf{Outil} & \textbf{Description} \\
+	\hline
+	\endhead
+	
+	\hline
+	\multicolumn{3}{r}{\footnotesize \textit{Suite à la page suivante...}} \\
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	
+	\centering \includegraphics[width=2cm]{images/EnvLogiciel/drawio.png} & Draw.io & Outil de création de graphiques multiplateformes (organigrammes, wireframes, diagrammes UML, réseaux). \\
+	\hline
+	\centering \includegraphics[width=2cm]{images/EnvLogiciel/plantuml.png} & PlantUML & Outil permettant de créer des diagrammes UML à partir d'un langage textuel simple. \\
+	\hline
+\end{longtable}
+
+\subsubsection{Frameworks}
+Le développement de l'application repose sur les frameworks suivants :
+
+\begin{longtable}{|>{\centering\arraybackslash}m{2.5cm}|>{\raggedright\arraybackslash}m{3cm}|m{8.5cm}|}
+	\caption{Frameworks utilisés} \\
+	\hline
+	\textbf{Logo} & \textbf{Framework} & \textbf{Description} \\
+	\hline
+	\endfirsthead
+	
+	\multicolumn{3}{c}{\textbf{\footnotesize Suite du tableau des frameworks}} \\
+	\hline
+	\textbf{Logo} & \textbf{Framework} & \textbf{Description} \\
+	\hline
+	\endhead
+	
+	\hline
+	\multicolumn{3}{r}{\footnotesize \textit{Suite à la page suivante...}} \\
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	
+	\includegraphics[width=2cm]{images/EnvLogiciel/React-Native.png} & React Native & Framework open-source pour applications mobiles multiplateformes (iOS/Android) en JavaScript/TypeScript. \\
+	\hline
+	\includegraphics[width=2cm]{images/EnvLogiciel/logo django.png} & Django & Framework web Python robuste et sécurisé pour le développement backend. \\
+	\hline
+	\includegraphics[width=2cm]{images/EnvLogiciel/logo_django_rest_framework.png} & Django REST Framework & Extension de Django facilitant la création d'API RESTful. \\
+	\hline
+\end{longtable}
+
+\subsubsection{Base de données}
+Le système de gestion de base de données choisi est présenté ci-dessous :
+
+\begin{longtable}{|>{\centering\arraybackslash}m{2.5cm}|>{\raggedright\arraybackslash}m{3cm}|m{8.5cm}|}
+	\caption{Système de gestion de base de données utilisé} \\
+	\hline
+	\textbf{Logo} & \textbf{SGBD} & \textbf{Description} \\
+	\hline
+	\endfirsthead
+	
+	\multicolumn{3}{c}{\textbf{\footnotesize Suite du tableau des bases de données}} \\
+	\hline
+	\textbf{Logo} & \textbf{SGBD} & \textbf{Description} \\
+	\hline
+	\endhead
+	
+	\hline
+	\multicolumn{3}{r}{\footnotesize \textit{Suite à la page suivante...}} \\
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	
+	\includegraphics[width=2cm]{images/EnvLogiciel/logo_postgresql.png} & PostgreSQL & SGBD relationnel open-source, fiable, supportant transactions ACID et types personnalisés. \\
+	\hline
+\end{longtable}
+
+\subsubsection{Outils et plateformes utilisés}
+Plusieurs outils et plateformes ont été utilisés pour faciliter le développement, les tests et la documentation du projet sont présenté dans le table ci-dessous :
+\begin{longtable}{|>{\centering\arraybackslash}m{2.5cm}|>{\raggedright\arraybackslash}m{3cm}|m{8.5cm}|}
+	\caption{Outils et plateformes de développement} \\
+	\hline
+	\textbf{Logo} & \textbf{Outil} & \textbf{Description} \\
+	\hline
+	\endfirsthead
+	
+	\multicolumn{3}{c}{\textbf{\footnotesize Suite du tableau des outils et plateformes}} \\
+	\hline
+	\textbf{Logo} & \textbf{Outil} & \textbf{Description} \\
+	\hline
+	\endhead
+	
+	\hline
+	\multicolumn{3}{r}{\footnotesize \textit{Suite à la page suivante...}} \\
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	
+	\includegraphics[width=2cm]{images/EnvLogiciel/figma.jpg} & Figma & Outil collaboratif de design d'interface (maquettes, prototypes, vectoriel). \\
+	\hline
+	\includegraphics[width=2cm]{images/EnvLogiciel/Postman-Logo.jpg} & Postman & Outil pour concevoir, tester et documenter des API avec interface HTTP simple. \\
+	\hline
+	\includegraphics[width=2cm]{images/EnvLogiciel/github-logo.png} & GitHub & Plateforme de gestion de versions et collaboration basée sur Git. \\
+	\hline
+	\includegraphics[width=2cm]{images/EnvLogiciel/TexStudio.jpg} & TeXstudio & Éditeur \LaTeX{} pour la rédaction de documents structurés avec aperçu PDF. \\
+	\hline
+\end{longtable}
+\section{Vue architecturale du système}
+\subsection{Architecture physique du système}
+
+L’architecture physique du système décrit l’organisation matérielle et technique des différents composants de l’application. Elle repose sur une architecture client-serveur déployée sur le cloud \textbf{Amazon Web Services (AWS)} et se compose de trois principaux éléments :
+
+\begin{itemize}[label={\tiny$\blacksquare$}]
+	\item \textbf{Smartphone} : l’application mobile JHEZI est installée sur des appareils Android et iOS (smartphones et tablettes). Elle permet aux utilisateurs d’accéder à l’ensemble des fonctionnalités de la plateforme via une interface mobile intuitive.
+	\item \textbf{Serveur applicatif (AWS EC2)} : l’API backend, développée avec Django et Django REST Framework, est hébergée sur une instance Amazon Elastic Compute Cloud (EC2). Cette couche assure le traitement des requêtes HTTP/HTTPS, la gestion de la logique métier ainsi que la communication avec la base de données.
+	\item \textbf{Base de données (AWS RDS)} : les données de l’application (utilisateurs, prestataires, commandes, budgets, préparatifs, messages et notifications) sont stockées dans une base de données PostgreSQL hébergée sur Amazon Relational Database Service (RDS). Ce service managé assure la sauvegarde automatique, la maintenance, la sécurité et la haute disponibilité de la base de données.
+\end{itemize}
+
+Les échanges entre l’application mobile et le serveur applicatif s’effectuent via Internet en utilisant le protocole sécurisé HTTPS, garantissant la confidentialité, l’intégrité et la sécurité des données transmises.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.90\textwidth]{images/Architecture_physique.jpg}
+	\caption{Architecture physique du système déployée sur AWS}
+	\label{fig:architecture_physique}
+\end{figure}
+
+
+\subsection{Architecture logicielle du système}
+
+L'architecture de JHEZI suit un modèle \textbf{distribué en couches avec séparation des responsabilités}. Le système se structure en sept couches hiérarchiques, chacune assurant une responsabilité métier distincte.
+
+\paragraph{Couche 1 : Présentation mobile}
+
+La couche présentation est implémentée via \texttt{React Native} avec \texttt{Expo} et se divise en trois domaines métier distincts : l'interface utilisatrice pour les mariées (annuaire de prestataires, module de réservation, suivi budgétaire, système de fidélité VIP), l'interface dédiée aux prestataires (tableau de bord analytique, gestion des forfaits et services, configuration des disponibilités), et les modules transversaux (système de messagerie, gestion des notifications, authentification).
+
+\paragraph{Couche 2 : Routage et navigation}
+
+La couche de navigation, orchestrée par \texttt{Expo Router}, implémente trois paradigmes de navigation complémentaires : une architecture \texttt{Stack} pour les flux d'authentification et d'onboarding, une architecture \texttt{Drawer} pour le dashboard prestataire, et une architecture \texttt{Tabs} pour l'interface principale des mariées. Cette segmentation assure une expérience utilisateur adaptée à chaque rôle.
+
+\paragraph{Couche 3 : Services frontend}
+
+La couche des services frontend repose sur une architecture orientée services, où chaque domaine métier dispose d'un service API isolé (\texttt{authService}, \texttt{vendorsService}, \texttt{chatService}, \texttt{notifService}). Ces services encapsulent la logique d'accès aux données et implémentent des intercepteurs \texttt{Axios} pour gérer automatiquement le cycle de vie des tokens JWT (refresh token, gestion des erreurs 401).
+
+\paragraph{Couche 4 : Protocoles de communication}
+
+La couche de communication intègre trois canaux distincts : \texttt{HTTPS/REST} pour les requêtes synchrones classiques, \texttt{WebSocket (ws://)} pour la messagerie en temps réel avec mécanismes de ping/pong et reconnexion automatique, et \texttt{Firebase Cloud Messaging (FCM)} pour les notifications push asynchrones.
+
+\paragraph{Couche 5 : Backend et logique métier}
+
+Le backend est construit avec \texttt{Django REST Framework} et \texttt{Daphne} (serveur ASGI). Il comprend quatre applications Django spécialisées : \texttt{accounts} pour la gestion des profils mariées, système VIP, parrainage et points de fidélité; \texttt{vendors} pour les profils prestataires, packs de services, statistiques et gestion des réservations; \texttt{chat} pour les WebSocket consumers et historique des conversations; et \texttt{market/products} pour la boutique en ligne, forum communautaire et intégration des paiements.
+
+\paragraph{Couche 6 : Persistance des données}
+
+La couche données implémente une architecture multi-source : \texttt{PostgreSQL} comme base de données principale via l'ORM Django, \texttt{InMemoryChannelLayer} pour la gestion des connexions WebSocket, et \texttt{AsyncStorage} pour la persistence locale des tokens JWT et préférences utilisateur côté mobile.
+
+\paragraph{Couche 7 : Services externes}
+
+L'intégration des services externes est assurée par trois fournisseurs spécialisés. \texttt{Microsoft Graph API} est exploitée pour les communications asynchrones par email, notamment l'envoi de confirmations de réservation et d'emails de vérification. \texttt{Firebase Cloud Messaging (FCM)} gère les notifications push en temps réel vers les appareils mobiles. \texttt{WinSMSPro API} est intégrée pour l'envoi des codes de vérification par SMS dans le cadre du processus d'authentification.
+
+\subsection{Principes architecturaux}
+
+L'architecture de l'application repose sur plusieurs principes fondamentaux qui garantissent sa robustesse et sa maintenabilité :
+
+\begin{itemize}[label={\tiny$\blacksquare$}]
+	\item \textbf{Modularité} : chaque couche possède une responsabilité bien définie et indépendante des autres.
+	\item \textbf{Scalabilité} : le déploiement indépendant des services permet d'adapter les ressources selon la charge.
+	\item \textbf{Maintenabilité} : l'isolation des responsabilités facilite les évolutions et les corrections.
+	\item \textbf{Temps réel} : l'intégration des WebSockets assure une messagerie instantanée et synchrone.
+	\item \textbf{Résilience} : les intercepteurs garantissent une gestion automatique des erreurs réseau.
+\end{itemize}
+
+La figure \ref{fig:architecture_logicielle} présente la disposition hiérarchique des sept couches et leurs interactions. Cette organisation garantit une séparation nette des préoccupations et facilite l'évolution indépendante de chaque composant.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.80\textwidth]{images/architecture_logicielle.png}
+	\caption{Architecture distribuée multi-couches de JHEZI}
+	\label{fig:architecture_logicielle}
+\end{figure}
+\subsection{Diagramme de déploiement}
+La figure \ref{fig:diagrammedeploiement} présente le diagramme de déploiement de l'application Jhezi, modélisé selon la notation UML 2.x. Il illustre la répartition physique des composants logiciels sur les différents nœuds d'exécution : le terminal mobile client (Android/iOS) hébergeant l'application React Native (Expo), le serveur applicatif AWS assurant le traitement des requêtes via Django REST Framework et Daphne (ASGI), le serveur de base de données AWS RDS avec PostgreSQL, ainsi que les services tiers intégrés (FCM, Microsoft Graph API, WinSMSPro). Les chemins de communication entre les nœuds précisent les protocoles utilisés : HTTPS/REST pour les échanges classiques, WebSocket pour la messagerie en temps réel, et TCP/IP pour l'accès à la base de données
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.70\textwidth]{images/diagramme_deploiement.png}
+	\caption{Diagramme de déploiement de l'application jhezi}
+	\label{fig:diagrammedeploiement}
+\end{figure}
+% À compléter : tu peux ajouter ici une description textuelle ou une figure de l'architecture
+% Exemple de placeholder :
+% L'architecture globale du système repose sur une approche client-serveur avec un backend en Django REST Framework et un frontend mobile en React Native. La base de données est PostgreSQL.
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+Ce chapitre a posé les bases essentielles pour le développement futur de notre application mobile. En configurant soigneusement notre environnement de développement, nous avons préparé le terrain pour une implémentation efficace et sécurisée. Cette étape initiale nous a permis non seulement de définir l’architecture logicielle et matérielle, mais également d’intégrer des outils et des langages de programmation qui soutiendront le développement agile de notre application.
+
+Le passage au Sprint 1 se fera sur cette base solide et portera sur la mise en place du système d’authentification ainsi que la gestion des profils utilisateurs. Cette étape constitue un élément fondamental du projet, garantissant la sécurité des accès.
+
+Ainsi, le projet entame sa phase de développement avec des fondations robustes, prêtes à relever les défis techniques et fonctionnels, tout en assurant la continuité et la qualité du produit final.
+
